@@ -3,8 +3,7 @@ import 'package:mytutortime/screens/parent/attendance.dart';
 import 'package:mytutortime/screens/parent/checkin_checkout_history.dart';
 import 'package:mytutortime/screens/teacher/teacherActivityFeed/create_feed_select_students.dart';
 import 'package:mytutortime/screens/teacher/teacher_attendance_class.dart';
-import 'package:mytutortime/screens/teacher/testing_new_page.dart';
-import 'package:mytutortime/screens/teacher/testing_new_default_page.dart';
+import 'package:mytutortime/screens/teacher/teacher_bottom_navigation.dart';
 
 Route<dynamic> generateRoute(RouteSettings settings) {
   // Here we'll handle all the routing
@@ -20,6 +19,6 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case '/parentCheckinCheckoutHistoryPage':
       return MaterialPageRoute(builder: (context) => CheckinCheckoutHistoryPage());
     default:
-      return MaterialPageRoute(builder: (context) => TestingNewDefaultPage());
+      return MaterialPageRoute(builder: (context) => TeacherBottomNavigation());
   }
 }

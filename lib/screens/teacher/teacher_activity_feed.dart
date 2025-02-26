@@ -16,7 +16,7 @@ import 'package:mytutortime/tutor_time_icons_icons.dart';
 import 'package:mytutortime/screens/widgets/snackbar_error.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:image_picker/image_picker.dart';
-
+ 
 class TeacherActivityFeed extends StatefulWidget {
   const TeacherActivityFeed({Key? key}) : super(key: key);
 
@@ -52,11 +52,7 @@ class _TeacherActivityFeedState extends State<TeacherActivityFeed> {
         return;
       }
       imageSelected = true;
-
-      // print('chosen image: ');
-      // print(newImage);
-      // print('the image path is: ');
-      // print(newImage.path);
+      
       List<int> imageBytes = File(newImage.path).readAsBytesSync();
       String baseimage = base64Encode(imageBytes);
 
@@ -65,20 +61,6 @@ class _TeacherActivityFeedState extends State<TeacherActivityFeed> {
 
       theBloc
           .add(CreateFeedImageReadyevent(finalImageList, finalImagePathList));
-      //navigate to the next page
-      // Navigator.of(context).push(
-      //   MaterialPageRoute<CreateFeedSelectClass>(
-      //       builder: (_) => BlocProvider(
-      //           // value: BlocProvider.of<theBloc>(context),
-      //           bloc: theBloc
-      //           child: CreateFeedSelectClass(
-      //               // childList: finalSelectedStudentList,
-      //               // guestClass: routeData['grade'].id,
-      //               // grade: routeData['grade'],
-      //               // isGuest: false,
-      //               // attendanceType: "in",
-      //               ))
-      //   ));
     }
 
     bottomActionSheet(theBloc) async {
@@ -357,15 +339,6 @@ class _TeacherActivityFeedState extends State<TeacherActivityFeed> {
                                 return GestureDetector(
                                   behavior: HitTestBehavior.opaque,
                                   onTap: () {
-                                    // Navigator.of(context).push(MaterialPageRoute(
-                                    //     builder: (context) => (TeacherFeedDetail(
-                                    //         imageUrl: this.activityFeeds[i]['image_url'],
-                                    //         description: this.activityFeeds[i]['description'],
-                                    //         tag: tags[0],
-                                    //         childrenList: activityFeeds[i]['students']))));
-                                    // print("=======");
-                                    // // print(tags[0][0].toString());
-                                    // print("=======");
                                     Navigator.of(context).push(
                                         MaterialPageRoute<TeacherFeedDetail>(
                                             builder: (_) => BlocProvider.value(
@@ -427,10 +400,7 @@ class _TeacherActivityFeedState extends State<TeacherActivityFeed> {
                                             ),
                                           )
                                         ]),
-                                        Expanded(
-                                            // mainAxisSize: MainAxisSize.min,
-                                            // mainAxisAlignment: MainAxisAlignment.start,
-                                            // crossAxisAlignment: CrossAxisAlignment.start,
+                                        Expanded(                                            
                                             child: Column(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.start,
@@ -441,92 +411,6 @@ class _TeacherActivityFeedState extends State<TeacherActivityFeed> {
                                                 height: 2 *
                                                     SizeConfig.heightMultiplier,
                                               ),
-                                              // tags[0].length > 0
-                                              //     ? Container(
-                                              //         alignment:
-                                              //             Alignment.centerLeft,
-                                              //         // padding: EdgeInsets.only(
-                                              //         //   left: 5 *
-                                              //         //       SizeConfig
-                                              //         //           .widthMultiplier,
-                                              //         // ),
-                                              //         width: double.infinity,
-                                              //         height: 2.5 *
-                                              //             SizeConfig
-                                              //                 .heightMultiplier,
-                                              //         child: ListView.builder(
-                                              //           scrollDirection:
-                                              //               Axis.horizontal,
-                                              //           shrinkWrap: true,
-                                              //           itemCount: tags[0].length,
-                                              //           itemBuilder:
-                                              //               (context, index) {
-                                              //             return Padding(
-                                              //               padding:
-                                              //                   const EdgeInsets
-                                              //                       .only(
-                                              //                 right: 7,
-                                              //               ),
-                                              //               child: ClipRRect(
-                                              //                 borderRadius:
-                                              //                     const BorderRadius
-                                              //                             .all(
-                                              //                         Radius
-                                              //                             .circular(
-                                              //                                 2.0)),
-                                              //                 child: Container(
-                                              //                   color: Color(
-                                              //                       0xFFD69FD1),
-                                              //                   child: Padding(
-                                              //                       padding:
-                                              //                           const EdgeInsets
-                                              //                                   .all(
-                                              //                               3.0),
-                                              //                       child: Text(
-                                              //                         tags[0][index]
-                                              //                             .toString()
-                                              //                             .toUpperCase(),
-                                              //                         textAlign:
-                                              //                             TextAlign
-                                              //                                 .center,
-                                              //                         style: TextStyle(
-                                              //                             color: Color(
-                                              //                                 0xFFFFFFFF),
-                                              //                             fontSize: 1.3 *
-                                              //                                 SizeConfig
-                                              //                                     .textMultiplier),
-                                              //                       )),
-                                              //                 ),
-                                              //               ),
-                                              //             );
-                                              //           },
-                                              //         ),
-                                              //       )
-
-                                              //     // ClipRRect(
-                                              //     //     borderRadius:
-                                              //     //         const BorderRadius.all(
-                                              //     //             Radius.circular(2.0)),
-                                              //     //     child: Container(
-                                              //     //       color: Color(0xFFD69FD1),
-                                              //     //       child: Padding(
-                                              //     //           padding:
-                                              //     //               const EdgeInsets
-                                              //     //                   .all(3.0),
-                                              //     //           child: Text(
-                                              //     //             tags[0]
-                                              //     //                 .toString()
-                                              //     //                 .toUpperCase(),
-                                              //     //             style: TextStyle(
-                                              //     //                 color: Color(
-                                              //     //                     0xFFFFFFFF),
-                                              //     //                 fontSize: 1.3 *
-                                              //     //                     SizeConfig
-                                              //     //                         .textMultiplier),
-                                              //     //           )),
-                                              //     //     ),
-                                              //     //   )
-                                              //     : SizedBox(),
 
                                               SizedBox(
                                                 height: 2 *

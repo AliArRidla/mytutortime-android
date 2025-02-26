@@ -141,50 +141,26 @@ class TeacheractivityfeedBloc
   }
 
   Future<void> _imageSelected(Emitter<TeacheractivityfeedState> emit,
-      List<String> imageList, List<String> imagePaths) async {
-    // print('reached blocs _imageSelected function');
-
-    // imageList.forEach((imageString){
-    //   print('the image in base64 encoded string is: ');
-    //   print(imageString);
-    // });
-
-    //proceed to second step
-    // - get the teacher's class list
-    // emit(TeacheractivityfeedSelectClass());
-    // emit(TeacheractivityfeedSelectClass());
+      List<String> imageList, List<String> imagePaths) async {   
     emit(TeacheractivityfeedLoading());
 
     var response = await _teacherRepository.getTeacherClasses();
-    // print('executing get teacher class list function');
-    // print(response);
-
+    
     if (response['status'] == "failed") {
       // yield TeacherhomeloadingError(response['message']);
       emit(TeacheractivityfeedSelectClassError(response['message']));
-    } else {
-      // print('printing from success condition');
-      // print(response['message']);
+    } else {    
       List<dynamic> classListFinal = [];
-
-      List<dynamic> classListPre = response['message'].toList();
-
-      // print('printing class list');
-      // print(classListPre);
+      List<dynamic> classListPre = response['message'].toList();      
 
       List<dynamic> classList =
           classListPre.map((data) => Class.fromJson(data)).toList();
-
-      // print('list of json is converted to list of objects here');
-      // print(classList);
-
-      // yield(ClassesLoaded(classList));
+      
 
       emit(TeacheractivityfeedSelectClassLoaded(
           classList, imageList, imagePaths));
     }
 
-    // emit(TeacheractivityfeedSelectClass(imageList));
   }
 
   // Future<void> _classSelected(Emitter<TeacheractivityfeedState> emit, List<String> imageList, List<String> imagePaths, Class grade) async{

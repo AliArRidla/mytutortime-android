@@ -12,7 +12,7 @@ import 'package:mytutortime/screens/widgets/custom_loading.dart';
 import 'package:mytutortime/size_config.dart';
 import 'package:intl/intl.dart';
 
-class TeacherPhotoAlbum extends StatefulWidget {
+class TeacherPhotoAlbum extends StatefulWidget { 
   final bool? triggerCreateAlbum;
   const TeacherPhotoAlbum({this.triggerCreateAlbum, Key? key})
       : super(key: key);
@@ -99,16 +99,6 @@ class _TeacherPhotoAlbumState extends State<TeacherPhotoAlbum> {
                         backgroundColor:
                             MaterialStateProperty.all(Color(0XFF0071BB))),
                     onPressed: () {
-                      // bottomActionSheet(
-                      //     BlocProvider.of<TeacheractivityfeedBloc>(
-                      //         context));
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //       builder: (context) => TeacherCreateAlbumtitle()),
-                      //   // builder: (context) => UpdateAccountSuccessful()),
-                      // );
-
                       Navigator.of(context).push(MaterialPageRoute<
                               TeacherCreateAlbumtitle>(
                           builder: (_) => BlocProvider.value(

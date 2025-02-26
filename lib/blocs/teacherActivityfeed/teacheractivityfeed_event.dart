@@ -37,14 +37,5 @@ class SearchFeed extends TeacheractivityfeedEvent{
   @override
   List<Object> get props => [searchKeywords];
 }
-// class CreateFeedClassReadyEvent extends TeacheractivityfeedEvent{
-//   final List<String> images;
-//   final List<String> imagePaths;
-//   final Class grade;
 
-//   CreateFeedClassReadyEvent(this.images, this.imagePaths, this.grade);
-
-//   @override 
-//   List<Object> get props => [images,imagePaths, grade];
-// }
 
