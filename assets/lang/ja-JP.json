@@ -1,0 +1,311 @@
+{
+  "login_page_title": "お帰りなさい！",
+"email": "メール",
+"email_address": "メールアドレス",
+"password": "パスワード",
+"forgot_password": "パスワードをお忘れですか？",
+"sign_in": "ログイン",
+"email_required": "メールは必須です！",
+"password_required": "パスワードは必須です！",
+"invalid_email": "有効なメールアドレスを入力してください",
+
+"forgot_password_page": {
+  "title": "パスワードをお忘れですか",
+  "need_help": "ヘルプが必要ですか？",
+  "instructions": "アカウントに関連付けられたメールアドレスを入力して、パスワードをリセットしてください。",
+  "button": "パスワードをリセット"
+},
+"reset_password_page": {
+  "title": "パスワードをリセット",
+  "instructions": "アクティベーションリンクがメールアカウントに送信されました。リンクを介してパスワードをリセットしてください。",
+  "button": "ログイン"
+},
+"parent_home_page": {
+  "title": "アクティビティフィード"
+},
+"parent_calendar_page": {
+  "title": "カレンダー",
+  "no_tasks_today": "今日のタスクはありません",
+  "last_day_to_book": "イベントの予約の締め切り日です！",
+  "detail_page_title_class_type": "学校のスケジュール",
+  "detail_page_title_event_type": "イベント",
+  "detail_page_title_reminder_type": "リマインダー",
+  "detail_page_label_student": "生徒",
+  "detail_page_label_date": "日付",
+  "detail_page_label_time": "時間",
+  "detail_page_label_location": "場所",
+  "detail_page_label_teacher": "先生"
+},
+"parent_attendance_page": {
+  "title": "チェックイン/チェックアウトする生徒を選択",
+  "checked_in_successful": "チェックインが成功しました！",
+  "checked_out_successful": "チェックアウトが成功しました！"
+},
+"parent_attendance_success_page": {
+  "btn_home": "ホームに戻る",
+  "checked_in_successful": "チェックインが成功しました！",
+  "checked_out_successful": "チェックアウトが成功しました！"
+},
+"parent_attendance_temperature_page": {
+  "title": "体温を入力してください",
+  "btn_scan_qr": "QRコードをスキャン",
+  "btn_send_teacher": "先生に送信",
+  "btn_save_for_later": "後で保存"
+},
+"parent_attendance_qr_page": {
+  "title_check_in": "チェックインするためにQRコードをスキャン",
+  "title_check_out": "チェックアウトするためにQRコードをスキャン",
+  "btn_re_scan": "再スキャン",
+  "wrong_branch_single": "はこの支店に所属していません！",
+  "wrong_branch_multiple": "はこの支店に所属していません！",
+  "wrong_date": "無効なQRコードです"
+},
+"parent_checkin_checkout_history_listing_page": {
+  "page_title": "チェックインとチェックアウト履歴"
+},
+"parent_checkin_checkout_history_listing_detail_page": {
+  "page_title": "の履歴",
+  "tab_checkin": "チェックイン",
+  "tab_checkout": "チェックアウト"
+},
+"parent_message_page": {
+  "title": "メッセンジャー",
+  "text_admin": "管理者",
+  "text_teacher": "教師",
+  "text_parent": "保護者",
+  "text_parent_photo": "写真",
+  "text_parent_document": "ドキュメント"
+},
+"drawer_menu_items": {
+  "attendance": "出席",
+  "activity_feed": "アクティビティフィード",
+  "photo_album": "フォトアルバム",
+  "notice_board": "掲示板",
+  "calendar": "カレンダー",
+  "messenger": "メッセンジャー",
+  "settings": "アカウント設定",
+  "checked_in": "チェックイン済み",
+  "checked_out": "チェックアウト済み",
+  "checked_in_out": "チェックイン/チェックアウト",
+  "events": "イベント",
+  "invoices": "請求書"
+},
+
+"drawer_menu_errors": {
+  "loading_children_failed": "エラー：ログアウトしてからログインしてください"
+},
+"account_settings_page": {
+  "form_name": "名前",
+  "form_phone": "電話",
+  "form_email": "メール",
+  "form_address": "住所",
+  "form_child": "子供",
+  "form_language": "言語",
+  "form_notification": "通知",
+  "button_resetPassword": "パスワードをリセット",
+  "button_update_account": "更新",
+  "button_signout": "サインアウト",
+  "notification_on": "オン",
+  "notification_off": "オフ"
+},
+"account_reset_password_page": {
+  "appbar_title": "パスワードをリセット",
+  "current_password": "現在のパスワード",
+  "new_password": "新しいパスワード",
+  "confirm_new_password": "新しいパスワードの確認",
+  "minimum_8_characters": "最低8文字",
+  "button_reset": "リセット",
+  "error_newpassword_same_as_old_password": "新しいパスワードは古いパスワードと同じにすることはできません",
+  "error_minimum_8_characters": "新しいパスワードは最低8文字である必要があります",
+  "error_passwords_dont_match": "新しいパスワードと確認用パスワードが一致しません",
+  "error_all_required": "すべてのフィールドは必須です",
+  "invalid_email": "メールが無効です",
+  "empty_Address": "住所を入力してください",
+  "phone_number_length": "電話番号は最低8桁である必要があります"
+},
+"password_updated_successful_page": {
+  "title": "パスワードの更新が成功しました！",
+  "action_button": "アカウント設定に戻る"
+}
+,
+"account_updated_successful_page": {
+  "title": "アカウントの更新が成功しました！",
+  "action_button": "アカウント設定に戻る"
+},
+"authentication_repository_return_messages": {
+  "shared_preference_user_data_missing": "ローカルのユーザーデータが見つかりません！"
+},
+"teacher_home_page": {
+  "title": "マイクラス"
+},
+"teacher_attendance_page": {
+  "title": "出席",
+  "add_guest": "ゲストを追加",
+  "student_checked_in": "生徒がチェックインしました！",
+  "students_checked_in": "生徒がチェックインしました！",
+  "student_checked_out": "生徒がチェックアウトしました！",
+  "students_checked_out": "生徒がチェックアウトしました！",
+  "guests": "ゲスト"
+},
+"actions": {
+  "select": "選択",
+  "cancel": "キャンセル",
+  "check_in_out": "チェックイン/チェックアウト",
+  "check_in": "チェックイン",
+  "check_out": "チェックアウト"
+},
+"action_responses": {
+  "photo_saved": "写真が保存されました",
+  "photos_saved": "枚の写真が保存されました"
+}
+,
+
+"teacher_add_guest_page": {
+  "search": "名前またはクラスで検索"
+},
+"enter_temperature_page": {
+  "enter_temp": "体温を入力",
+  "enter_pin_to_checkin": "チェックインのためにPINを入力"
+},
+"enter_pin_page": {
+  "enter_pin": "PINを入力",
+  "local_error_student_list_empty": "選択された生徒はいません",
+  "local_error_temprature_student_list_not_match": "体温と生徒リストが一致しません"
+},
+"teacher_activity_feed_page": {
+  "page_title": "アクティビティフィード",
+  "create_feed_btn": "フィードを作成",
+  "photo_library": "写真ライブラリから選択",
+  "take_photo": "写真を撮影",
+  "delete_feed_confirmation": "本当に削除しますか？",
+  "cancel_btn": "キャンセル",
+  "confirm_delete_btn": "削除",
+  "feed_deleted": "フィードが正常に削除されました"
+},
+"teacher_activity_feed_select_class_page": {
+  "page_title": "現在のクラスを選択"
+},
+"teacher_activity_feed_select_student_page": {
+  "page_title": "生徒を選択",
+  "add_student": "他のクラスから生徒を追加",
+  "btn_select_all": "すべて選択",
+  "btn_unselect_all": "すべて選択解除",
+  "btn_next": "次へ"
+}
+,
+
+"teacher_activity_feed_write_description_page": {
+  "page_title": "説明を書く",
+  "write_desc_hint": "説明を書く（最大150文字）",
+  "description_connot_be_empty": "説明は空にできません",
+  "description_characters_long": "最大150文字まで",
+  "alet_dialogue_saved_message": "このページを離れると入力内容は保存されません。続行しますか？"
+},
+"teacher_activity_feed_detail_page": {
+  "page_title": "アクティビティフィード"
+},
+"teacher_photo_album_flow": {
+  "page_title": "フォトアルバム",
+  "listing_title": "全てのアルバム",
+  "create_album_btn": "アルバムを作成",
+  "create_album_title_page_title": "アルバムを作成",
+  "enter_title": "タイトルを入力",
+  "next_btn": "次へ",
+  "image_picker_title": "アルバムに追加する写真を選択",
+  "select_cover_title": "アルバムの表紙を選択",
+  "select_class_title": "クラスを選択",
+  "validation_album_name": "- アルバム名は必須です\n",
+  "validation_image": "- 少なくとも1枚の写真を選択してください\n",
+  "validation_class": "- 少なくとも1つのクラスを選択してください\n",
+  "album_created_success": "アルバムが正常に作成されました！",
+  "class": "クラス",
+  "photos": "枚の写真",
+  "edit_btn": "編集",
+  "delete_album_btn": "アルバムを削除",
+  "delete_confirmation_text": "このアルバムを削除しますか？",
+  "confirm_btn": "続行",
+  "cancel_btn": "キャンセル",
+  "deleted_successfully": "アルバムが正常に削除されました",
+  "no_albums": "アルバムがありません"
+},
+"parent_photo_album_flow": {
+  "page_title": "フォトアルバム"
+}
+,
+
+"teacher_noticeboard_flow": {
+  "page_title": "掲示板",
+  "my_posts": "自分の投稿",
+  "other_posts": "他の投稿",
+  "create_notice_btn": "通知を作成",
+  "select_class_title": "クラスを選択",
+  "post_to_class": "クラスに投稿",
+  "form_placeholder_title": "タイトル",
+  "form_placeholder_description": "通知を書く...",
+  "text_photo": "写真",
+  "text_document": "ドキュメント",
+  "photo_attached": " 写真添付済み",
+  "photos_attached": " 写真添付済み",
+  "file_size_exceeded": "ファイルサイズは5MBを超えることはできません",
+  "discard_changes_confirmation": "このページを離れると入力内容は保存されません。続行しますか？",
+  "confirm_btn": "続行",
+  "cancel_btn": "キャンセル",
+  "form_validation_title_required": "タイトルは必須です",
+  "form_validation_description_required": "説明は必須です",
+  "form_validation_title_length": "タイトルが長すぎます - ",
+  "form_validation_description_length": "説明が長すぎます - ",
+  "max_chars": " 最大文字数",
+  "notice_created_successfully": "通知が正常に作成されました"
+},
+"noticeboard_detail_screen": {
+  "page_title": "掲示板",
+  "attachment_attached": " 添付ファイル",
+  "attachments_attached": " 添付ファイル",
+  "photo_attached": " 写真",
+  "photos_attached": " 写真",
+  "form_btn": "フォームに入力"
+},
+"parent_noticeboard_flow": {
+  "page_title": "掲示板"
+},
+
+"parent_events_flow": {
+  "page_title": "イベント",
+  "no_events": "イベントはありません",
+  "upcoming_event": "今後のイベント",
+  "booked_event": "予約済みのイベント",
+  "recommended": "おすすめ",
+  "detail_page_label_date": "日付",
+  "detail_page_label_time": "時間",
+  "detail_page_label_location": "場所",
+  "detail_page_label_teacher": "教師",
+  "detail_page_label_fee": "料金",
+  "detail_page_label_fee_hkd": "HKD ",
+  "detail_page_label_fee_per_person": " 1人当たり",
+  "detail_page_label_bookby": "予約締め切り",
+  "detail_page_label_no_of_tickets": "チケット数",
+  "detail_page_label_no_of_tickets_max": "最大 ",
+  "detail_page_label_per_family": " 1家族当たり",
+  "detail_page_book_btn": "今すぐ予約",
+  "event_booking_page_title": "イベントの予約",
+  "event_booking_title_pretext": "チケットを予約：",
+  "event_booking_price_per_ticket": "1枚のチケットの料金",
+  "event_booking_total_price": "合計金額（HKD）",
+  "event_booking_proceed_payment": "支払い手続きへ進む",
+  "free_event_booking_proceed": "無料予約へ進む",
+  "no_of_tickets_booked": "予約済みのチケット数",
+  "total_amount_paid": "合計支払額",
+  "total_ticket_remaining": "残りのチケット数"
+},
+"parent_invoices_flow": {
+  "page_title": "請求書",
+  "invoice_paid": "支払済み",
+  "invoice_due": "未払い",
+  "invoice_total_fee": "合計料金",
+  "pre_text_currency": "HKD ",
+  "view_invoice_pdf": "請求書PDFを表示",
+  "pay_btn": "今すぐ支払う",
+  "invoice_payment_completed": "請求書が支払われました"
+}
+
+}

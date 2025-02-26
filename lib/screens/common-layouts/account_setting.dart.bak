@@ -1,0 +1,533 @@
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mytutortime/blocs/accountsettings/accountsettings_bloc.dart';
+import 'package:mytutortime/blocs/authentication/authentication_bloc.dart';
+import 'package:mytutortime/blocs/authentication/authentication_state.dart';
+import 'package:mytutortime/blocs/languagecubit/language_switch_cubit.dart';
+import 'package:mytutortime/blocs/preferences/preferences_bloc.dart';
+import 'package:mytutortime/models/child.dart';
+import 'package:mytutortime/models/user.dart';
+import 'package:mytutortime/repositories/authentication_repository.dart';
+import 'package:mytutortime/repositories/language_repository.dart';
+import 'package:mytutortime/repositories/preferences_repository.dart';
+import 'package:mytutortime/size_config.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:mytutortime/custom_text_styles.dart';
+import 'package:mytutortime/custom_button_styles.dart';
+
+class AccountSetting extends StatefulWidget {
+  // const AccountSetting({ Key? key }) : super(key: key);
+
+  @override
+  _AccountSettingState createState() => _AccountSettingState();
+}
+
+class _AccountSettingState extends State<AccountSetting> {
+  bool _notifications = true;
+  var _languageDropdownValue = "en";
+
+  LanguageRepository _languageRepository = LanguageRepository();
+  PreferencesRepository _preferencesRepository = PreferencesRepository();
+
+  @override
+  Widget build(BuildContext context) {
+    // return Container(
+    //   child: Text('Account settings'),
+    // );
+
+    // context.read<AuthenticationRepository>();
+
+    // final AuthenticationBloc _authenticationBloc = BlocProvider.of<AuthenticationBloc>(context);
+    return Scaffold(
+      // key: widget.scaffoldKey,
+      // endDrawer: DrawerMenu(),
+      backgroundColor: Color(0XFFFFFFFF),
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Color(0XFFEC1C24)),
+        backgroundColor: Color(0XFFFFFFFF),
+        elevation: 1,
+        shadowColor: Color(0xFFE8E8E8),
+        centerTitle: true,
+        title: Text(
+            // 'parent_home_page.title'.tr(),
+            'drawer_menu_items.settings'.tr(),
+            style: CustomTextStyle.drawerMenuText(context)),
+      ),
+      // body: SingleChildScrollView(
+      body: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+                lazy: false,
+                create: (context) => AccountsettingsBloc(
+                    authenticationRepository:
+                        context.read<AuthenticationRepository>(),
+                    authenticationBloc:
+                        BlocProvider.of<AuthenticationBloc>(context))
+                  ..add(Initial())),
+            // BlocProvider(
+            //     create: (context) => LanguageSwitchCubit(
+            //         languageRepository: _languageRepository)
+            // ),
+            BlocProvider(
+                create: (context) => PreferencesBloc(
+                    preferencesRepository: _preferencesRepository)
+                  ..add(InitialEvent()))
+          ],
+          //         create: (BuildContext context) => AccountsettingsBloc(
+          //             authenticationRepository: context.read<AuthenticationRepository>(),
+          //             authenticationBloc: BlocProvider.of<AuthenticationBloc>(context))
+          // ..add(Initial()),
+          child: BlocBuilder<AccountsettingsBloc, AccountsettingsState>(
+            builder: (context, state) {
+              if (state is AccountsettingsLoading) {
+                return Center(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                        // top: 30 * SizeConfig.heightMultiplier,
+                        // bottom: 10 * SizeConfig.heightMultiplier
+                        ),
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              }
+
+              if (state is AccountsettingsTeacher) {
+                // return Text('need to return teacher items here');
+
+                print('teacher is logged in.......');
+                return teacherColumn(
+                    state.user,
+                    state.childrenNames,
+                    BlocProvider.of<AccountsettingsBloc>(context),
+                    BlocProvider.of<PreferencesBloc>(context));
+              }
+
+              if (state is AccountsettingsParent) {
+                print('Parent is logged in.......');
+                print(state.user.toJson());
+                return teacherColumn(
+                    state.user,
+                    state.childrenNames,
+                    BlocProvider.of<AccountsettingsBloc>(context),
+                    BlocProvider.of<PreferencesBloc>(context));
+              }
+
+              return Text('not a teacher nor a parent');
+            },
+          )),
+      // ),
+    );
+  }
+
+  Widget teacherColumn(
+      user, childrenNames, accountSettingbloc, preferencesSettingsBloc) {
+    // List<String> kids = [];
+    // if(user.children != null){
+    //   user.children.forEach((item) => {
+    //     // dynamic decodedKid = jsonDecode(item),
+    //       kids.join(jsonDecode(item)['firstName'])
+    //     // print(kid.toJson()),
+    //   });
+    // }
+    return ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.all(8.0),
+        children: <Widget>[
+          Container(
+            decoration: BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Flexible(
+                    child: Container(
+                        width: 15.0 * SizeConfig.widthMultiplier,
+                        padding: EdgeInsets.only(
+                            left: 2.0 * SizeConfig.widthMultiplier),
+                        child: Text(
+                          'account_settings_page.form_name'.tr(),
+                          textAlign: TextAlign.left,
+                          style: CustomTextStyle.formLabel(context),
+                        ))),
+                Flexible(
+                  // flex: 3,
+                  flex: 2,
+                  child: TextFormField(
+                    enabled: false,
+                    initialValue: '${user.firstName} ${user.lastName}',
+                    style: CustomTextStyle.formValueDisabled(context),
+                    decoration: InputDecoration(border: InputBorder.none),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Flexible(
+                    // child: Text('account_settings_page.form_phone'.tr(), textAlign: TextAlign.left,style:CustomTextStyle.formLabel(context),)
+                    // ),
+                    child: Container(
+                        width: 15.0 * SizeConfig.widthMultiplier,
+                        padding: EdgeInsets.only(
+                            left: 2.0 * SizeConfig.widthMultiplier),
+                        child: Text(
+                          'account_settings_page.form_phone'.tr(),
+                          textAlign: TextAlign.left,
+                          style: CustomTextStyle.formLabel(context),
+                        ))),
+                Flexible(
+                  // flex: 3,
+                  flex: 2,
+                  child: TextFormField(
+                    enabled: false,
+                    initialValue: '+852 9438 5343',
+                    style: CustomTextStyle.formValue(context),
+                    decoration: InputDecoration(border: InputBorder.none),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Flexible(
+                    // child: Text('account_settings_page.form_email'.tr(), textAlign: TextAlign.left,style:CustomTextStyle.formLabel(context),)
+                    child: Container(
+                        width: 20.0 * SizeConfig.widthMultiplier,
+                        padding: EdgeInsets.only(
+                            left: 2.0 * SizeConfig.widthMultiplier),
+                        child: Text(
+                          'account_settings_page.form_email'.tr(),
+                          textAlign: TextAlign.left,
+                          style: CustomTextStyle.formLabel(context),
+                        ))),
+                Flexible(
+                  flex: 2,
+                  child: TextFormField(
+                    textAlign: TextAlign.left,
+                    enabled: true,
+
+                    initialValue: user.email,
+                    maxLines: null,
+                    // maxLines: null,
+                    style: CustomTextStyle.formValue(context),
+                    decoration: InputDecoration(
+                      // isDense: true,
+                      border: InputBorder.none,
+                      // hintText: 'manasmohamedthisislongtext@wecreate.com.hk',
+                      // hintMaxLines: 1,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (user.roleId == 4)
+            Container(
+              decoration: BoxDecoration(
+                  border: Border(
+                      bottom:
+                          BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Flexible(
+                      // child: Text('account_settings_page.form_email'.tr(), textAlign: TextAlign.left,style:CustomTextStyle.formLabel(context),)
+                      child: Container(
+                          width: 20.0 * SizeConfig.widthMultiplier,
+                          padding: EdgeInsets.only(
+                              left: 2.0 * SizeConfig.widthMultiplier),
+                          child: Text(
+                            'account_settings_page.form_address'.tr(),
+                            textAlign: TextAlign.left,
+                            style: CustomTextStyle.formLabel(context),
+                          ))),
+                  Flexible(
+                    flex: 2,
+                    child: TextFormField(
+                      textAlign: TextAlign.left,
+                      enabled: true,
+
+                      initialValue: 'address here',
+                      maxLines: null,
+                      // maxLines: null,
+                      style: CustomTextStyle.formValue(context),
+                      decoration: InputDecoration(
+                        // isDense: true,
+                        border: InputBorder.none,
+                        // hintText: 'manasmohamedthisislongtext@wecreate.com.hk',
+                        // hintMaxLines: 1,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (user.roleId == 4)
+            Container(
+              decoration: BoxDecoration(
+                  border: Border(
+                      bottom:
+                          BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Flexible(
+                      // child: Text('account_settings_page.form_email'.tr(), textAlign: TextAlign.left,style:CustomTextStyle.formLabel(context),)
+                      child: Container(
+                          width: 20.0 * SizeConfig.widthMultiplier,
+                          padding: EdgeInsets.only(
+                              left: 2.0 * SizeConfig.widthMultiplier),
+                          child: Text(
+                            'account_settings_page.form_child'.tr(),
+                            textAlign: TextAlign.left,
+                            style: CustomTextStyle.formLabel(context),
+                          ))),
+                  Flexible(
+                    flex: 2,
+                    child: TextFormField(
+                      textAlign: TextAlign.left,
+                      enabled: false,
+
+                      initialValue:
+                          childrenNames.isEmpty ? 'none' : childrenNames,
+                      maxLines: null,
+                      // maxLines: null,
+                      style: CustomTextStyle.formValueDisabled(context),
+                      decoration: InputDecoration(
+                        // isDense: true,
+                        border: InputBorder.none,
+                        // hintText: 'manasmohamedthisislongtext@wecreate.com.hk',
+                        // hintMaxLines: 1,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          Container(
+            decoration: BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Flexible(
+                    // flex: 1,
+                    // child: Text('account_settings_page.form_email'.tr(), textAlign: TextAlign.left,style:CustomTextStyle.formLabel(context),)
+                    child: Container(
+                        // width: 20.0 * SizeConfig.widthMultiplier,
+                        width: 17.0 * SizeConfig.widthMultiplier,
+                        padding: EdgeInsets.only(
+                            left: 2.0 * SizeConfig.widthMultiplier),
+                        child: Text(
+                          'account_settings_page.form_language'.tr(),
+                          textAlign: TextAlign.left,
+                          style: CustomTextStyle.formLabel(context),
+                        ))),
+              
+
+                    // if(state is LanguageSwitchInitial){
+                    //   print('only in the initial stage');
+                    //   preferencesSettingsBloc.checkSavedLanguage();
+                    // }
+                     Flexible(
+                        flex: 2,
+                        child: DropdownButtonFormField(
+                            decoration: InputDecoration(
+                              border: InputBorder.none,
+                            ),
+                            value: _languageDropdownValue,
+                            onChanged: (dynamic value) => {
+                                  print('the switch button is working '),
+                                  if (value == 'en')
+                                    {
+                                      // BlocProvider.of<LanguageSwitchCubit>(context).toChinese()
+                                      // preferencesSettingsBloc.toEnglish(),
+                                      preferencesSettingsBloc.add( UpdatePreferences(lang:'en' ,isOn: _notifications)),
+                                      context.setLocale(Locale('en', 'US'))
+                                      // context.read<LanguageSwitchCubit>().toChinese()
+                                    }
+                                  else
+                                    {
+                                      // BlocProvider.of<LanguageSwitchCubit>(context).toChinese()
+                                      // preferencesSettingsBloc.toChinese(),
+                                      preferencesSettingsBloc.add( UpdatePreferences(lang:'en' ,isOn: _notifications)),
+                                      context.setLocale(Locale('zh', 'HK'))
+
+                                      // context.read<LanguageSwitchCubit>().toChinese()
+                                    }
+                                  // setState((){
+                                  //     context.setLocale(Locale('zh', 'HK'));
+                                  // })
+                                  // print('the value is changed')
+                                },
+                            items: [
+                              DropdownMenuItem(
+                                child: Text(
+                                  'English',
+                                  style: CustomTextStyle.formValue(context),
+                                  textAlign: TextAlign.center,
+                                ),
+                                value: 'en',
+                                onTap: () => {},
+                              ),
+                              DropdownMenuItem(
+                                child: Text('Chinese',
+                                    style: CustomTextStyle.formValue(context)),
+                                value: 'zh',
+                                onTap: () => {},
+                              ),
+                            ]))
+                
+              ],
+            ),
+          ),
+          BlocBuilder<PreferencesBloc, PreferencesState>(
+            builder: (context, state) {
+
+
+              if(state is PreferencesLoaded){
+                _languageDropdownValue = state.lang;
+                _notifications = state.notification;
+              }
+              if(state is PreferencesUpdated){
+                _languageDropdownValue = state.lang;
+                _notifications = state.notification;
+              }
+              return Container(
+                decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(width: 1.0, color: Color(0xFFE8E8E8)))),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Flexible(
+                        flex: 2,
+                        // child: Text('account_settings_page.form_email'.tr(), textAlign: TextAlign.left,style:CustomTextStyle.formLabel(context),)
+                        child: Container(
+                            width: 20.0 * SizeConfig.widthMultiplier,
+                            padding: EdgeInsets.only(
+                                left: 2.0 * SizeConfig.widthMultiplier),
+                            child: Text(
+                              'account_settings_page.form_notification'.tr(),
+                              textAlign: TextAlign.left,
+                              style: CustomTextStyle.formLabel(context),
+                            ))),
+                    Flexible(
+                      flex: 1,
+                      child: TextFormField(
+                        textAlign: TextAlign.left,
+                        enabled: true,
+                        initialValue: 'ON',
+                        maxLines: null,
+                        // maxLines: null,
+                        style: CustomTextStyle.formValue(context),
+                        decoration: InputDecoration(
+                          // isDense: true,
+                          border: InputBorder.none,
+                          // hintText: 'manasmohamedthisislongtext@wecreate.com.hk',
+                          // hintMaxLines: 1,
+                        ),
+                      ),
+                    ),
+                    Flexible(
+                      flex: 1,
+                      child: Transform.scale(
+                        scale: 0.7,
+                        alignment: Alignment.centerRight,
+                        child: CupertinoSwitch(
+                            value: _notifications,
+                            activeColor: Color(0xFF0071BB),
+                            trackColor: Colors.grey,
+                            onChanged: (value) => {
+                                  // setState(() {
+                                  //   _notifications = value;
+                                  // })
+                                  // print('notification value is changed'),
+                                  // print(value),
+                                  // _notifications = value,
+
+                                  preferencesSettingsBloc.add( UpdatePreferences(lang:_languageDropdownValue ,isOn: value))
+
+                                }),
+                      ),
+                    )
+                  ],
+                ),
+              );
+            },
+          ),
+          // ],
+          SizedBox(
+            height: 5.0 * SizeConfig.heightMultiplier,
+          ),
+          Container(
+              child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 70.0 * SizeConfig.widthMultiplier,
+                        height: 5.0 * SizeConfig.heightMultiplier,
+                        child: OutlinedButton(
+                            style:
+                                CustomButtonStyle.buttonOutlineStyle(context),
+                            onPressed: () =>
+                                {print('reset password button is pressed')},
+                            child: Text(
+                              'account_settings_page.button_resetPassword'.tr(),
+                              textAlign: TextAlign.center,
+                              style: CustomTextStyle.outlineButtonText(context),
+                            )),
+                      ),
+                      SizedBox(height: 3.0 * SizeConfig.heightMultiplier),
+                      SizedBox(
+                        width: 70.0 * SizeConfig.widthMultiplier,
+                        height: 5.0 * SizeConfig.heightMultiplier,
+                        child: OutlinedButton(
+                            style:
+                                CustomButtonStyle.buttonOutlineStyle(context),
+                            onPressed: () => {
+                                  // authenticationBloc.add(UserLoggedOut())
+                                  print('Signout button is pressed'),
+                                  accountSettingbloc.add(logOutButton()),
+                                  Navigator.of(context).pop()
+
+                                  // print('Signout button is pressed')
+                                },
+                            child: Text(
+                              'account_settings_page.button_signout'.tr(),
+                              textAlign: TextAlign.center,
+                              style: CustomTextStyle.outlineButtonText(context),
+                            )),
+                      )
+                    ],
+                  )))
+        ]);
+  }
+}

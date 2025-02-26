@@ -1,0 +1,365 @@
+{
+  "login_page_title": "欢迎回来！",
+  "email": "电子邮件",
+  "email_address": "电邮地址",
+  "password": "密码",
+  "forgot_password": "忘记密码？",
+  "sign_in": "登录",
+  "email_required": "请输入电子邮件！",
+  "password_required": "请输入密码！",
+  "invalid_email": "电子邮件地址/密码不正确",
+ 
+  "forgot_password_page": {
+    "title": "忘记密码",
+    "need_help": "需要帮助？",
+    "instructions": "输入电子邮件地址以重置您的帐户密码。",
+    "button": "重置帐户密码"
+  },
+ 
+  "reset_password_page": {
+    "title": "重置帐户密码",
+    "instructions": "帐户激活链接已发送到您的电子邮件地址。请通过链接重置密码。",
+    "button": "登录"
+  },
+ 
+  "parent_home_page": {
+    "title": "课堂快拍" 
+  },
+ 
+  "parent_calendar_page": {
+    "title": "校历",
+    "no_tasks_today": "今天日程",
+    "last_day_to book": "最后预订的日期！",
+    "detail_page_title_class_type": "学校日程",
+    "detail_page_title_event_type": "事件",
+    "detail_page_title_reminder_type": "提醒",
+    "detail_page_label_student": "学生",
+    "detail_page_label_date": "日期",
+    "detail_page_label_time": "时间",
+    "detail_page_label_location": "地点",
+    "detail_page_label_teacher": "教师",
+    "detail_page_label_book_before": "预订日期",
+    "detail_page_label_event_date": "活动日期"
+  },
+ 
+  "parent_attendance_page": {
+    "title": "选择要登记上学/放学的学生",
+    "checked_in_successful": "登记上学成功",
+    "checked_out_successful": "登记放学成功"
+  },
+ 
+  "parent_attendance_success_page": {
+    "btn_home": "返回主页",
+    "checked_in_successful": "登记上学成功",
+    "checked_out_successful": "登记放学成功"
+  },
+ 
+  "parent_attendance_temperature_page": {
+    "title": "输入体温",
+    "btn_scan_qr": "扫描二维码",
+    "btn_send_teacher": "发送给老师",
+    "btn_save_for_later": "保存以后"
+  },
+ 
+  "parent_attendance_qr_page": {
+    "title_check_in": "扫描二维码登记上学",
+    "title_check_out": "扫描二维码登记放学",
+    "btn_re_scan": "重新扫描",
+    "wrong_branch_single": "不在此分支机构！",
+    "wrong_branch_multiple": "不在此分支机构！",
+    "wrong_date": "二维码无效"
+  },
+ 
+  "parent_checkin_checkout_history_listing_page": {
+    "page_title": "上学/放学登记记录"
+  },
+ 
+  "parent_checkin_checkout_history_listing_detail_page": {
+    "page_title": "的历史记录",
+    "tab_checkin": "签到",
+    "tab_checkout": "签退"
+  },
+ 
+  "parent_message_page": {
+    "title": "老师通讯",
+    "text_admin": "管理员",
+    "text_teacher": "老师",
+    "text_parent": "家长",
+    "text_parent_photo": "照片",
+    "text_parent_document": "文件",
+    "text_hint_typing": "输入您的消息..."
+  },
+ 
+  "drawer_menu_items": {
+    "attendance": "出席",
+    "activity_feed": "课堂快拍",
+    "photo_album": "活动相册",
+    "notice_board": "学校通告",
+    "calendar": "日历",
+    "messenger": "消息",
+    "settings": "帐户设置",
+    "checked_in": "帐户设置",
+    "checked_out": "放学登记",
+    "checked_in_out": "上学/放学登记记录",
+    "events": "活动",
+    "invoices": "学费单"
+  },
+ 
+"drawer_menu_errors": {
+  "loading_children_failed": "错误：请退出并重新登录"
+},
+
+"account_settings_page": {
+  "form_name": "家长姓名",
+  "form_phone": "电话",
+  "form_email": "电邮",
+  "form_address": "地址",
+  "form_child": "学生姓名",
+  "form_language": "语言",
+  "form_notification": "推送通知",
+  "button_resetPassword": "密码重设",
+  "button_update_account": "更新",
+  "button_signout": "登出",
+  "notification_on": "开启",
+  "notification_off": "关闭"
+},
+
+"account_reset_password_page": {
+  "appbar_title": "重置密码",
+  "current_password": "现有密码",
+  "new_password": "新密码",
+  "confirm_new_password": "确认新密码",
+  "minimum_8_characters": "最少8个字符",
+  "button_reset": "重设",
+  "error_newpassword_same_as_old_password": "新密码不能与旧密码相同",
+  "error_minimum_8_characters": "新密码至少应包含8个字符",
+  "error_passwords_dont_match": "新密码和确认新密码不符",
+  "error_all_required": "需填写全部资料",
+  "invalid_email": "电子邮件无效",
+  "empty_Address": "地址不能为空",
+  "phone_number_length": "电话号码必须包含至少8位数字"
+},
+
+"password_updated_successful_page": {
+  "title": "密码更新成功",
+  "action_button": "返回账户设定"
+},
+
+"account_updated_successful_page": {
+  "title": "账户更新成功！",
+  "action_button": "返回账户设置"
+},
+
+"authentication_repository_return_messages": {
+  "shared_preference_user_data_missing": "本地用户数据丢失！"
+},
+
+"teacher_home_page": {
+  "title": "我的班级"
+},
+
+"teacher_attendance_page": {
+  "title": "出席",
+  "add_guest": "添加访客",
+  "student_checked_in": "学生已签到！",
+  "students_checked_in": "学生已签到！",
+  "student_checked_out": "学生已签退！",
+  "students_checked_out": "学生已签退！",
+  "guests": "访客"
+},
+
+"actions": {
+  "select": "选择",
+  "cancel": "取消",
+  "check_in_out": "签到/签退",
+  "check_in": "签到",
+  "check_out": "签退"
+},
+
+"action_responses": {
+  "photo_saved": "相片已储存",
+  "photos_saved": "照片已保存"
+},
+
+"teacher_add_guest_page": {
+  "search": "按姓名或/和班级搜索"
+},
+
+"enter_temperature_page": {
+  "enter_temp": "输入体温",
+  "enter_pin_to_checkin": "输入密码登记学生上学"
+},
+
+"enter_pin_page": {
+  "enter_pin": "输入密码",
+  "local_error_student_list_empty": "未选择任何学生",
+  "local_error_temprature_student_list_not_match": "体温和学生列表不匹配"
+},
+
+"teacher_activity_feed_page": {
+  "page_title": "活动动态",
+  "create_feed_btn": "建立课堂快拍",
+  "photo_library": "在相片库中选取",
+  "take_photo": "拍照",
+  "delete_feed_confirmation": "确定要删除吗？",
+  "cancel_btn": "取消",
+  "confirm_delete_btn": "删除",
+  "feed_deleted": "动态已成功删除"
+},
+
+"teacher_activity_feed_select_class_page": {
+  "page_title": "选择现在的班级"
+},
+
+"teacher_activity_feed_select_student_page": {
+  "page_title": "选择学生",
+  "add_student": "从其他班级添加学生",
+  "btn_select_all": "全选",
+  "btn_unselect_all": "取消全选",
+  "btn_next": "下一步"
+},
+
+"teacher_activity_feed_write_description_page": {
+  "page_title": "填写描述",
+  "write_desc_hint": "填写描述（最多150个字符）",
+  "description_connot_be_empty": "描述不能为空",
+  "description_characters_long": "最多只能输入150个字符",
+  "alet_dialogue_saved_message": "您离开此页面后，您的输入将不会被保存。您要继续吗？"
+},
+
+"teacher_activity_feed_detail_page": {
+  "page_title": "课堂快拍"
+},
+
+"teacher_photo_album_flow": {
+  "page_title": "相册",
+  "listing_title": "全部相册",
+  "create_album_btn": "建立相册",
+  "create_album_title_page_title": "创建相册",
+  "enter_title": "输入标题",
+  "next_btn": "下一步",
+  "image_picker_title": "选择要添加到相册的照片",
+  "select_cover_title": "选择相册封面",
+  "select_class_title": "选择班级",
+  "select_student_title":  "选择学生",
+  "validation_album_name": "- 相册名称不能为空\n",
+  "validation_image": "- 必须选择至少一张照片\n",
+  "validation_class": "- 必须选择至少一个班级\n",
+  "album_created_success": "相册建立成功",
+  "class": "班级",
+  "photos": "班级",
+  "edit_btn": "更改",
+  "delete_album_btn": "删除相册",
+  "delete_confirmation_text": "确定删除相册？",
+  "confirm_btn": "继续",
+  "cancel_btn": "取消",
+  "deleted_successfully": "成功删除相册",
+  "no_albums": "没有相册"
+},
+
+"parent_photo_album_flow": {
+  "page_title": "相册"
+},
+
+"teacher_noticeboard_flow": {
+  "page_title": "通告栏",
+  "my_posts": "我的帖子",
+  "other_posts": "其他帖子",
+  "create_notice_btn": "建立通告",
+  "select_class_title": "选择班级",
+  "post_to_class": "发布至班级",
+  "form_placeholder_title": "标题",
+  "form_placeholder_description": "写公告...",
+  "text_photo": "相片",
+  "text_document": "文档",
+  "photo_attached": " 已附加照片",
+  "photos_attached": " 已附加照片",
+  "file_size_exceeded": "文件大小不能超过5MB",
+  "discard_changes_confirmation": "您离开此页面后，您的输入将不会被保存。您要继续吗？",
+  "confirm_btn": "继续",
+  "cancel_btn": "取消",
+  "form_validation_title_required": "标题不能为空",
+  "form_validation_description_required": "描述不能为空",
+  "form_validation_title_length": "标题太长 - ",
+  "form_validation_description_length": "描述太长 - ",
+  "max_chars": " 最多字符",
+  "notice_created_successfully": "通告建立成功"
+},
+
+"noticeboard_detail_screen": {
+  "page_title": "通告栏",
+  "attachment_attached": " 附件",
+  "attachments_attached": "附件",
+  "photo_attached": " 照片",
+  "photos_attached": " 照片",
+  "form_btn": "填写表格"
+},
+
+"parent_noticeboard_flow": {
+  "page_title": "通告栏"
+},
+
+"parent_events_flow": {
+  "page_title": "活动",
+  "no_events": "没有活动",
+  "upcoming_event": "即将举行",
+  "booked_event": "已登记",
+  "recommended": "推荐",
+  "detail_page_label_date": "日期",
+  "detail_page_label_time": "时间",
+  "detail_page_label_location": "地点",
+  "detail_page_label_teacher": "老师",
+  "detail_page_label_fee": "费用",
+  "detail_page_label_fee_hkd": "港币 ",
+  "detail_page_label_fee_per_person": " 每人",
+  "detail_page_label_bookby": "报名截止",
+  "detail_page_label_no_of_tickets": "门券数量",
+  "detail_page_label_no_of_tickets_max": "门券数量",
+  "detail_page_label_per_family": " 每个家庭",
+  "detail_page_book_btn": "现在报名",
+  "event_booking_page_title": "报名",
+  "event_booking_title_pretext": "预订 ",
+  "event_booking_price_per_ticket": "门券价钱",
+  "event_booking_total_price": "付款总额",
+  "event_booking_proceed_payment": "付款",
+  "free_event_booking_proceed": "继续免费预订",
+  "no_of_tickets_booked": "已订购的门券数量",
+  "total_amount_paid": "已付款之总额",
+  "total_ticket_remaining": "剩余门票总数"
+},
+"parent_invoices_flow": {
+  "page_title": "发票",
+  "invoice_paid": "已付款",
+  "invoice_due": "待付款",
+  "invoice_total_fee": "总费用",
+  "pre_text_currency": "港币 ",
+  "view_invoice_pdf": "查看发票PDF",
+  "pay_btn": "立即付款",
+  "invoice_payment_completed": "发票已付款"
+},
+
+
+    "parent_invoices_flow_detail": {
+      "description": "学费单内容",
+      "amount": "总共（港元）",
+      "total fee": "费用总数",
+      "view_invoice_btn": "查看学费单",
+      "pay_now_btn": "现在付款",
+      "invoice_has_been_paid": "已缴交",
+      "text_popup": "多多网上付款之条款",
+      "description_popup": "在线支付是透过信用卡以Stripe（我们的服务提供商）支付费用。\n\n家长可使用信用卡透过多多线上支付服务供应商Stripe的网页完成在线支付。Stripe是一家领先、安全且可靠的国际支付服务供应商，自2010年以来，其服务对象涵盖各大银行及众多在线商家。您的个人支付详情会安全地传回收单银行，多多不会使用或保存任何有关您信用卡的信息。\n\nStripe支持CVV/CVC代码验证，您须输入信用卡背面的3或4位电子代码进行验证。如您使用的是某银行发行的VISA信用卡，而此卡支持Visa或MasterCard验证服务，银行会要求您提供验证的相关资料。\n\n如果在线支付失败，或支付过程中出现任何技术性问题，您可发送邮件至onlinepayment@tutortime.com.hk或联络校务处职员。\n",
+      "popup_checkbox": "点选此项表示你同意及遵守以上所列条款",
+      "popup_btn": "现在付款",
+      "alert":"成功付款",
+      "popup_status": "帐单状态",
+      "popup_description": "当学校确认收到款项后会立即更新发票状态，谢谢！"
+    },
+
+    "navbar": {
+      "home": "主页",
+      "calendar": "校历",
+      "attendance": "出席",
+      "messenger": "老师通讯",
+      "activity": "活動"
+    }  
+}

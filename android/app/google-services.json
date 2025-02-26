@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1034560468533",
+    "firebase_url": "https://tutortimehk-1c5d4-default-rtdb.firebaseio.com",
+    "project_id": "tutortimehk-1c5d4",
+    "storage_bucket": "tutortimehk-1c5d4.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1034560468533:android:4f50ee3e47b8f8da3ee37c",
+        "android_client_info": {
+          "package_name": "hk.com.tutortimebase.mtt"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1034560468533-un2ht74bn6gcu0mdmejl4l3ea11jtgdk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChaLunJHf4NxhcA_2ur_7GdtEl_dgPczs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1034560468533-un2ht74bn6gcu0mdmejl4l3ea11jtgdk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1034560468533-kpr131j9vfshbevbdb57kmi6n3kb1uj3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "hk.com.tutortime.mtt"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

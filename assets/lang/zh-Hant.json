@@ -1,0 +1,366 @@
+{
+    "login_page_title": "歡迎回來！",
+    "email": "郵箱",
+    "email_address": "電子郵件地址",
+    "password": "密碼",
+    "forgot_password": "忘記密碼？",
+    "sign_in": "登錄",
+    "email_required": "郵箱不能為空！",
+    "password_required": "密碼不能為空！",
+    "invalid_email": "電子郵件地址/密碼不正確！",
+
+    "forgot_password_page": {
+        "title": "忘記密碼",
+        "need_help": "需要幫助？",
+        "instructions": "輸入電子郵件地址以重置您的帳戶密碼。",
+        "button": "重置帳戶密碼"
+    },
+
+    "reset_password_page": {
+        "title": "重置帳戶密碼",
+        "instructions": "帳戶激活鏈接已發送到您的電子郵件地址。請通過鏈接重置密碼。",
+        "button": "登錄"
+    },
+
+    "parent_home_page": {
+        "title": "課堂快拍"
+    },
+
+    "parent_calendar_page": {
+        "title": "校曆",
+        "no_tasks_today": "今天沒有任務",        
+        "last_day_to_book": "預訂活動的最後一天！",
+        "detail_page_title_class_type": "學校日程",
+        "detail_page_title_event_type": "活動",
+        "detail_page_title_reminder_type": "提醒",
+        "detail_page_label_student": "學生",
+        "detail_page_label_date": "日期",
+        "detail_page_label_time": "時間",
+        "detail_page_label_location": "地點",
+        "detail_page_label_teacher": "老師",
+        "detail_page_label_book_before": "預訂日期",
+        "detail_page_label_event_date": " 活動日期"
+    },
+
+    "parent_attendance_page": {
+        "title": "選擇要登記上學/放學的學生",
+        "checked_in_successful": "登記上學成功",
+        "checked_out_successful": "登記放學成功"
+    },
+    
+    "parent_attendance_success_page": {
+        "btn_home": "返回主頁",
+        "checked_in_successful": "登記上學成功",
+        "checked_out_successful": "登記放學成功"
+    },
+
+    "parent_attendance_temperature_page": {
+        "title": "輸入體溫",
+        "btn_scan_qr": "掃描二維碼",
+        "btn_send_teacher": "發送給老師",
+        "btn_save_for_later": "稍后保存"
+    },
+
+    "parent_attendance_qr_page": {
+        "title_check_in": "掃描二維碼登記放學",
+        "title_check_out": "掃描二維碼登記上學",
+        "btn_re_scan": "重新掃描",
+        "wrong_branch_single": "不在此分支機構！",
+        "wrong_branch_multiple": "不在此分支機構！",
+        "wrong_date": "QR碼無效"
+    },
+
+    "parent_checkin_checkout_history_listing_page": {
+        "page_title": "上學/放學登記記錄"
+    },
+
+    "parent_checkin_checkout_history_listing_detail_page": {
+        "page_title": "的歷史記錄",
+        "tab_checkin": "簽到",
+        "tab_checkout": "簽退"
+    },
+
+    "parent_message_page": {
+        "title": "老師通訊",
+        "text_admin": "管理員",
+        "text_teacher": "老師",
+        "text_parent": "家長",
+        "text_parent_photo": "照片",
+        "text_parent_document": "文件",
+        "text_hint_typing": "輸入您的訊息..."
+    },
+
+    "drawer_menu_items": {
+        "attendance": "出席",
+        "activity_feed": "課堂快拍",
+        "photo_album": "活動相簿",
+        "notice_board": "學校通告",
+        "calendar": "日曆",
+        "messenger": "消息",
+        "settings": "帳戶設定",
+        "checked_in": "放學登記",
+        "checked_out": "放學登記",
+        "checked_in_out": "上學/放學登記記錄",
+        "events": "活動",
+        "invoices": "學費單"
+    },
+
+"drawer_menu_errors": {
+    "loading_children_failed": "錯誤：請退出登录並重新登录"
+},
+
+"account_settings_page": {
+    "form_name": "家長姓名",
+    "form_phone": "電話",
+    "form_email": "電郵",
+    "form_address": "地址",
+    "form_child": "學生姓名",
+    "form_language": "語言",
+    "form_notification": "推送通知",
+    "button_resetPassword": "密碼重設",
+    "button_update_account": "更新",
+    "button_signout": "登出",
+    "notification_on": "開啟",
+    "notification_off": "關閉"
+},
+
+"account_reset_password_page": {
+    "appbar_title": "重置密碼",
+    "current_password": "現有密碼",
+    "new_password": "現有密碼",
+    "confirm_new_password": "現有密碼",
+    "minimum_8_characters": "最少8個位",
+    "button_reset": "重設",
+    "error_newpassword_same_as_old_password": "新密碼不能與舊密碼相同",
+    "error_minimum_8_characters": "新密碼至少應包含8個字符",
+    "error_passwords_dont_match": "新密碼和確認新密碼不符",
+    "error_all_required": "需填寫全部資料",
+    "invalid_email": "電子郵件無效",
+    "empty_Address": "地址不能為空",
+    "phone_number_length": "電話號碼必須包含至少8位數字"
+},
+
+"password_updated_successful_page": {
+    "title": "密碼更新成功",
+    "action_button": "返回賬戶設定"
+},
+
+"account_updated_successful_page": {
+    "title": "賬戶更新成功！",
+    "action_button": "返回賬戶設定"
+},
+
+"authentication_repository_return_messages": {
+    "shared_preference_user_data_missing": "本地用戶數據丟失！"
+},
+
+"teacher_home_page": {
+    "title": "我的班級"
+},
+
+"teacher_attendance_page": {
+    "title": "出席",
+    "add_guest": "添加訪客",
+    "student_checked_in": "學生已簽到！",
+    "students_checked_in": "學生已簽到！",
+    "student_checked_out": "學生已簽退！",
+    "students_checked_out": "學生已簽退！",
+    "guests": "訪客"
+},
+
+"actions": {
+    "select": "選擇",
+    "cancel": "取消",
+    "check_in_out": " 簽到/簽退",
+    "check_in": "簽到",
+    "check_out": "簽退"
+},
+
+"action_responses": {
+    "photo_saved": "相片已儲存",
+    "photos_saved": "照片已保存"
+},
+
+"teacher_add_guest_page": {
+    "search": "按姓名或/和班級搜索"
+},
+
+"enter_temperature_page": {
+    "enter_temp": "輸入體溫",
+    "enter_pin_to_checkin": "輸入密碼登記學生上學"
+},
+
+"enter_pin_page": {
+    "enter_pin": "輸入密碼",
+    "local_error_student_list_empty": "没有選擇學生",
+    "local_error_temprature_student_list_not_match": "體溫和學生名單不匹配"
+},
+
+"teacher_activity_feed_page": {
+    "page_title": "動態",
+    "create_feed_btn": "建立課堂快拍",
+    "photo_library": "在相片庫中選取",
+    "take_photo": "拍照",
+    "delete_feed_confirmation": "確定要刪除嗎？",
+    "cancel_btn": "取消",
+    "confirm_delete_btn": "刪除",
+    "feed_deleted": "動態已成功刪除"
+},
+
+"teacher_activity_feed_select_class_page": {
+    "page_title": "選擇現在的班級"
+},
+
+"teacher_activity_feed_select_student_page": {
+    "page_title": "選擇學生",
+    "add_student": "從其他班級添加學生",
+    "btn_select_all": "全選",
+    "btn_unselect_all": "取消全選",
+    "btn_next": "下一步"
+},
+
+"teacher_activity_feed_write_description_page": {
+    "page_title": "撰寫描述",
+    "write_desc_hint": "撰寫描述（最多150個字符）",
+    "description_connot_be_empty": "描述不能為空",
+    "description_characters_long": "最多150個字符",
+    "alet_dialogue_saved_message": "離開此頁後您的輸入將不會被保存。您要繼續嗎？"
+},
+
+"teacher_activity_feed_detail_page": {
+    "page_title": "課堂快拍"
+},
+
+"teacher_photo_album_flow": {
+    "page_title": "相冊",
+    "listing_title": "全部相冊",
+    "create_album_btn": "建立相冊",
+    "create_album_title_page_title": "創建相冊",
+    "enter_title": "輸入標題",
+    "next_btn": "下一步",
+    "image_picker_title": "選擇要添加到相冊的照片",
+    "select_cover_title": "選擇相冊封面",
+    "select_class_title": "選擇班級",
+    "select_student_title": "選擇學生",
+    "validation_album_name": "- 相冊名是必需的\n",
+    "validation_image": "- 至少選擇一張照片\n",
+    "validation_class": "- 至少選擇一個班級\n",
+    "album_created_success": "相冊建立成功",
+    "class": "班級",
+    "photos": "相片",
+    "edit_btn": "更改",
+    "delete_album_btn": "刪除相冊",
+    "delete_confirmation_text": "確定刪除相冊？",
+    "confirm_btn": "繼續",
+    "cancel_btn": "取消",
+    "deleted_successfully": "成功刪除相冊",
+    "no_albums": "沒有相冊"
+},
+
+"parent_photo_album_flow": {
+    "page_title": "相冊"
+},
+
+"teacher_noticeboard_flow": {
+    "page_title": "通告欄",
+    "my_posts": "我的帖子",
+    "other_posts": "其他帖子",
+    "create_notice_btn": "創建通告",
+    "select_class_title": "選擇班級",
+    "post_to_class": "發佈至班級",
+    "form_placeholder_title": "標題",
+    "form_placeholder_description": "編寫通知...",
+    "text_photo": "相片",
+    "text_document": "文件",
+    "photo_attached": " 附加了照片",
+    "photos_attached": " 附加了照片",
+    "file_size_exceeded": "文件大小不能超過5MB",
+    "discard_changes_confirmation": "離開此頁後您的輸入將不會被保存。您要繼續嗎？",
+    "confirm_btn": "繼續",
+    "cancel_btn": "取消",
+    "form_validation_title_required": "標題是必需的",
+    "form_validation_description_required": "描述是必需的",
+    "form_validation_title_length": "標題太長 - ",
+    "form_validation_description_length": "描述太長 - ",
+    "max_chars": " 最多字符數",
+    "notice_created_successfully": "通告建立成功"
+},
+
+"noticeboard_detail_screen": {
+    "page_title": "通告欄",
+    "attachment_attached": " 附件",
+    "attachments_attached": "附件",
+    "photo_attached": " 附加了照片",
+    "photos_attached": " 附加了照片",
+    "form_btn": "填寫表格"
+},
+
+"parent_noticeboard_flow": {
+    "page_title": "通告欄"
+},
+
+"parent_events_flow": {
+    "page_title": "活動",
+    "no_events": "沒有活動",
+    "upcoming_event": "即將舉行",
+    "booked_event": "已登記",
+    "recommended": "推薦",
+    "detail_page_label_date": "日期",
+    "detail_page_label_time": "時間",
+    "detail_page_label_location": "地點",
+    "detail_page_label_teacher": "老師",
+    "detail_page_label_fee": "費用",
+    "detail_page_label_fee_hkd": "港幣 ",
+    "detail_page_label_fee_per_person": " 每人",
+    "detail_page_label_bookby": "預訂者",
+    "detail_page_label_no_of_tickets": "門券數量",
+    "detail_page_label_no_of_tickets_max": "最多 ",
+    "detail_page_label_per_family": " 每個家庭",
+    "detail_page_book_btn": "現在報名",
+    "event_booking_page_title": "報名",
+    "event_booking_title_pretext": "為 ",
+    "event_booking_price_per_ticket": "門券價錢",
+    "event_booking_total_price": "付款總額",
+    "event_booking_proceed_payment": "付款",
+    "free_event_booking_proceed": "繼續免費預訂",
+    "no_of_tickets_booked": "已訂購的門券數量",
+    "total_amount_paid": "已付款之總額",
+    "total_ticket_remaining": "剩餘票數"
+},
+
+"parent_invoices_flow": {
+    "page_title": "發票",
+    "invoice_paid": "已付款",
+    "invoice_due": "待付款",
+    "invoice_total_fee": "總費用",
+    "pre_text_currency": "港幣 ",
+    "view_invoice_pdf": "查看發票PDF",
+    "pay_btn": "立即支付",
+    "invoice_payment_completed": "發票已支付"
+},
+
+
+    "parent_invoices_flow_detail": {
+        "description": "學費單內容",
+        "amount": "總共（港元）",
+        "total fee": "費用總數",
+        "view_invoice_btn": "查看學費單",
+        "pay_now_btn": "現在付款",
+        "invoice_has_been_paid": "已繳交",
+        "text_popup": "多多網上付款之條款",        
+        "description_popup": "在線支付是透過信用卡以Stripe（我們的服務提供商）支付費用。\n\n家長可使用信用卡透過多多線上支付服務供應商Stripe的網頁完成在線支付。Stripe是一家領先、安全且可靠的國際支付服務供應商，自2010年以來，其服務對象涵蓋各大銀行及眾多在線商家。您的個人支付詳情會安全地傳回收單銀行，多多不會使用或保存任何有關您信用卡的信息。\n\nStripe支持CVV/CVC代碼驗證，您須輸入信用卡背面的3或4位電子代碼進行驗證。如您使用的是某銀行發行的VISA信用卡，而此卡支持Visa或MasterCard驗證服務，銀行會要求您提供驗證的相關資料。\n\n如果在線支付失敗，或支付過程中出現任何技術性問題，您可發送郵件至onlinepayment@tutortime.com.hk或聯絡校務處職員。\n",
+        "popup_checkbox": "點選此項表示你同意及遵守以上所列條款",
+        "popup_btn": "現在付款",
+        "alert":"成功付款",
+        "popup_status": "帳單狀態",
+        "popup_description": "當學校確認收到款項後會立即更新發票狀態，謝謝！"
+      },
+
+    "navbar": {
+        "home": "主頁",
+        "calendar": "校曆",
+        "attendance": "出席",
+        "messenger": "老師通訊",
+        "activity": "活动"
+      }
+}

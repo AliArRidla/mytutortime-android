@@ -1,0 +1,372 @@
+{
+  "login_page_title": "Welcome Back!",
+  "email" : "Email",
+  "email_address": "Email address",
+  "password": "Password",
+  "forgot_password": "FORGOT PASSWORD?",
+  "sign_in": "SIGN-IN",
+  "email_required": "Email is required!",
+  "password_required": "Password is required!",
+  "invalid_email": "Please provide a valid email address",
+
+  "forgot_password_page":{
+    "title": "Forgot Password",
+    "need_help": "NEED HELP?",
+    "instructions": "Enter the email associated with your account to reset password.",
+    "button": "RESET PASSWORD"
+  },
+
+  "reset_password_page":{
+    "title": "Reset Your Password",
+    "instructions": "An activation link has been sent to your email account. Please reset your password through the link.",
+    "button": "SIGN-IN"
+  },
+
+  "parent_home_page": {
+    "title": "Activity Feed"
+  },
+
+  "parent_calendar_page": {
+    "title": "Calendar",
+    "no_tasks_today": "No Tasks Today",
+    "last_day_to_book": "Last day to book event!",
+    "detail_page_title_class_type": "School Schedule",
+    "detail_page_title_event_type": "Event",
+    "detail_page_title_reminder_type": "Reminder",
+    "detail_page_label_student": "Student",
+    "detail_page_label_date": "Date",
+    "detail_page_label_time": "Time",
+    "detail_page_label_location": "Location",
+    "detail_page_label_teacher": "Teacher",
+    "detail_page_label_book_before": "Book Before",
+    "detail_page_label_event_date": "Event Date"
+  },
+
+  "parent_attendance_page": {
+    "title": "Select Students to Check-in/out",
+    "checked_in_successful": "Checked-In Successfully!",
+    "checked_out_successful": "Checked-Out Successfully!"
+  },
+
+  "parent_choose_page": {
+    "title": "Who is joining?",
+    "checked_in_successful": "Checked-In Successfully!",
+    "checked_out_successful": "Checked-Out Successfully!"
+  },
+
+  "parent_attendance_success_page":{
+    "btn_home": "Back Home",
+    "checked_in_successful": "Checked-In Successfully!",
+    "checked_out_successful": "Checked-Out Successfully!"
+  },
+
+  "parent_attendance_temperature_page":{
+    "title": "Enter Temperature",
+    "btn_scan_qr": "SCAN QR CODE",
+    "btn_send_teacher": "SEND TO TEACHER",
+    "btn_save_for_later": "SAVE FOR LATER"
+  },
+
+  "parent_attendance_qr_page" : {
+    "title_check_in": "Scan QR Code to Check-In",
+    "title_check_out": "Scan QR Code to Check-Out",
+    "btn_re_scan": "Re-scan",
+    "wrong_branch_single": " is not in this branch!",
+    "wrong_branch_multiple": " are not in this branch!",
+    "wrong_date": "The QR code is not valid"
+  },
+  
+  "parent_checkin_checkout_history_listing_page": {
+    "page_title": "Check-In & Out History"
+  },
+
+  "parent_checkin_checkout_history_listing_detail_page": {
+    "page_title": "'s History",
+    "tab_checkin": "Check-In",
+    "tab_checkout": "Check-out"
+  },
+
+  "parent_message_page":{
+    "title": "Messenger",
+    "text_admin": "Admin",
+    "text_teacher": "Teacher",
+    "text_parent": "Parent",
+    "text_parent_photo": "Photo",
+    "text_parent_document": "Document",
+    "text_hint_typing": "Type your message..."
+  },
+
+  "drawer_menu_items":{
+    "attendance": "Attendance",
+    "activity_feed": "Activity Feed",
+    "photo_album": "Photo Album",
+    "notice_board": "Notice Board",
+    "calendar": "Calendar",
+    "messenger": "Messenger",
+    "settings": "Account Settings",
+    "checked_in": "Checked-In",
+    "checked_out": "Checked-Out",
+    "checked_in_out": "Checked-In/Checked-Out",
+    "events": "Events",
+    "invoices" : "Invoices"
+  },
+
+  "drawer_menu_errors":{
+    "loading_children_failed": "Error: please logout & login"
+  },
+
+  "account_settings_page":{
+    "form_name": "Name",
+    "form_phone": "Phone",
+    "form_email": "Email",
+    "form_address": "address",
+    "form_child": "Child",
+    "form_language": "Language",
+    "form_notification": "Notification",
+    "button_resetPassword": "RESET PASSWORD",
+    "button_update_account": "UPDATE",
+    "button_signout": "SIGN OUT",
+    "notification_on": "ON",
+    "notification_off": "OFF"
+  },
+  "account_reset_password_page": {
+    "appbar_title": "Reset Password",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_new_password": "Confirm New Password",
+    "minimum_8_characters": "Minimum 8 characters",
+    "button_reset": "RESET",
+    "error_newpassword_same_as_old_password": "New password cannot be the same as old password",
+    "error_minimum_8_characters": "New password should contain minimum 8 characters",
+    "error_passwords_dont_match": "New password and confirm password do not match",
+    "error_all_required": "All fields are required",
+    "invalid_email": "Email is invalid",
+    "empty_Address": "Address cannot be empty",
+    "phone_number_length": "Phone number must contain Minimum 8 digits"
+  },
+
+  "password_updated_successful_page":{
+    "title" : "Password update successful!",
+    "action_button" : "BACK TO ACCOUNT SETTINGS"
+  },
+  
+  "account_updated_successful_page":{
+    "title" : "Account update successful!",
+    "action_button" : "BACK TO ACCOUNT SETTINGS"
+  },
+
+  "authentication_repository_return_messages":{
+    "shared_preference_user_data_missing": "Local user data is missing!"
+  },
+
+  "teacher_home_page": {
+    "title" : "My Classes"
+  },
+
+  "teacher_attendance_page" : {
+    "title": "Attendance",
+    "add_guest": "Add Guest",
+    "student_checked_in": "student checked-in!",
+    "students_checked_in": "students checked-in!",
+    "student_checked_out": "student checked-out!",
+    "students_checked_out": "students checked-out!",
+    "guests": "GUESTS"
+  },
+
+  "actions":{
+    "select": "Select",
+    "cancel": "Cancel",
+    "check_in_out": " Check in/out",
+    "check_in": "CHECK-IN",
+    "check_out": "CHECK-OUT",
+    "selected": "NEXT"
+  },
+
+  "action_responses":{
+    "photo_saved": "Photo Saved",
+    "photos_saved": " Photos Saved"
+  },
+
+  "teacher_add_guest_page":{
+    "search": "search by Name or/and Class"
+  },
+
+  "enter_temperature_page" : {
+    "enter_temp": "Enter Temperature",
+    "enter_pin_to_checkin": "ENTER PIN TO CHECK-IN"
+  },
+
+  "enter_pin_page": {
+    "enter_pin": "Enter Pin",
+    "local_error_student_list_empty": "No students are selected",
+    "local_error_temprature_student_list_not_match": "Temperature and student list do not match"
+  },
+
+  "teacher_activity_feed_page": {
+    "page_title": "Activity Feed",
+    "create_feed_btn": "CREATE FEED",
+    "photo_library": "Choose from Photo Library",
+    "take_photo": "Take a Photo",
+    "delete_feed_confirmation": "Are you sure you want to delete?",
+    "cancel_btn": "Cancel",
+    "confirm_delete_btn": "Delete",
+    "feed_deleted": "Feed deleted successfully"
+  },
+
+  "teacher_activity_feed_select_class_page":{
+    "page_title": "Select Current Class"
+  },
+
+  "teacher_activity_feed_select_student_page":{
+    "page_title": "Select Student",
+    "add_student": "Add students from other classes",
+    "btn_select_all": "Select All",
+    "btn_unselect_all": "Unselect All",
+    "btn_next": "NEXT"
+  },
+
+  "teacher_activity_feed_write_description_page":{
+    "page_title": "Write Description",
+    "write_desc_hint": "Write description (Max. 150 characters)",
+    "description_connot_be_empty": "The description cannot be empty",
+    "description_characters_long": "Max. 150 characters only",
+    "alet_dialogue_saved_message": "Your input will not be saved after you leave this page. Do you want to continue?"
+  },
+
+  "teacher_activity_feed_detail_page":{
+    "page_title": "Activity Feed"
+  },
+
+  "teacher_photo_album_flow":{
+    "page_title": "Photo Album",
+    "listing_title": " All Albums",
+    "create_album_btn": "CREATE ALBUM",
+    "create_album_title_page_title": "Create Album",
+    "enter_title" : "Enter Title",
+    "next_btn": "NEXT",
+    "image_picker_title": "Select Photos to add to album",
+    "select_cover_title": "Select Album Cover",
+    "select_class_title": "Select Class",
+    "select_student_title": "Select Student",
+    "validation_album_name": "- Album name is required \n",
+    "validation_image": "- at least one image should be selected \n",
+    "validation_class": "- at least one class should be selected \n",
+    "album_created_success": "Album created successfully!",
+    "class": "Class ",
+    "photos": " Photos",
+    "edit_btn": "Edit",
+    "delete_album_btn": "Delete Album",
+    "delete_confirmation_text": "Do you want to delete this album?",
+    "confirm_btn": "CONTINUE",
+    "cancel_btn": "CANCEL",
+    "deleted_successfully": "Album deleted successfully",
+    "no_albums" : "No Albums"
+  },
+
+  "parent_photo_album_flow":{
+    "page_title": "Photo Album"
+  },
+
+  "teacher_noticeboard_flow":{
+    "page_title": "Notice Board",
+    "my_posts": "My Posts",
+    "other_posts": "Other Posts",
+    "create_notice_btn": "Create Notice",
+    "select_class_title": "Select Class",
+    "post_to_class": "Post to Class ",
+    "form_placeholder_title": "Title",
+    "form_placeholder_description": "Write the notice..",
+    "text_photo": "Photo",
+    "text_document": "Document",
+    "photo_attached": " Photo Attached",
+    "photos_attached": " Photos Attached",
+    "file_size_exceeded": "File size cannot exceed 5MB",
+    "discard_changes_confirmation": "Your input will not be saved after you leave this page. Do you want to continue?",
+    "confirm_btn": "CONTINUE",
+    "cancel_btn": "CANCEL",
+    "form_validation_title_required": "Title is required",
+    "form_validation_description_required": "Description is required",
+    "form_validation_title_length": "Title is too long - ",
+    "form_validation_description_length": "Description is too long - ",
+    "max_chars": " Max characters",
+    "notice_created_successfully": "Notice created successfully"
+  },
+
+  "noticeboard_detail_screen":{
+    "page_title" : "Notice Board",
+    "attachment_attached": " Attachment",
+    "attachments_attached": " Attachments",
+    "photo_attached": " Photo",
+    "photos_attached": " Photos",
+    "form_btn": " Fill in Form"
+  },
+
+  "parent_noticeboard_flow":{
+    "page_title": "Notice Board"
+  },
+
+  "parent_events_flow":{
+    "page_title": "Events",
+    "no_events": "No Events",
+    "upcoming_event": "Upcoming",
+    "booked_event": "Booked",
+    "recommended": "Recommended",
+    "detail_page_label_date": "Date",
+    "detail_page_label_time": "Time",
+    "detail_page_label_location": "Location",
+    "detail_page_label_teacher": "Teacher",
+    "detail_page_label_fee": "Fee",
+    "detail_page_label_fee_hkd": "HKD ",
+    "detail_page_label_fee_per_person": " per person",
+    "detail_page_label_bookby": "Book by",
+    "detail_page_label_no_of_tickets": "No. of Ticket",
+    "detail_page_label_no_of_tickets_max": "Max. ",
+    "detail_page_label_per_family": " per family",
+    "detail_page_book_btn": "Book Now",
+    "event_booking_page_title": "Book Event",
+    "event_booking_title_pretext": "Book tickets for ",
+    "event_booking_price_per_ticket": "Price per ticket",
+    "event_booking_total_price": "Total price (HKD)",
+    "event_booking_proceed_payment": "Proceed Payment",
+    "free_event_booking_proceed": "Proceed Free Booking",
+    "no_of_tickets_booked": "No. of Tickets booked",
+    "total_amount_paid": "Total Paid",
+    "total_ticket_remaining": "Total Tickets Remaining"
+  },
+
+  "parent_invoices_flow": {
+    "page_title" : "Invoices",
+    "invoice_paid": "Paid",
+    "invoice_due": "Pending",
+    "invoice_total_fee": "Total fee",
+    "pre_text_currency": "HKD ",
+    "view_invoice_pdf": "View Invoice PDF",
+    "pay_btn": "Pay now",
+    "invoice_payment_completed": "Invoice has been paid"
+  },
+
+  "parent_invoices_flow_detail": {
+    "description": "Description",
+    "amount": "Amount (HKD)",
+    "total fee": "Total fee",
+    "view_invoice_btn": "View Invoice PDF",
+    "pay_now_btn": "Pay Now",
+    "invoice_has_been_paid": "Invoice has been paid",
+    "text_popup": "Tutor Time On Line Payment Terms and Conditions",
+    "description_popup": "Method of online payment is by credit card through Stripe, our online payment service provider\n. You will be redirected to Stripe for online payment. Stripe is a leading, secure and reliable international payment service provider to banks and online merchants since 2010. Your payment details are securely transmitted to the acquiring bank. Tutor Time will not have access or keep any of your credit card information.\n\nStripe supports CVV/CVC check. You will be requested to enter the 3 or 4 digit code found on the back of your credit card. If you decide to use a VISA card issued by a bank which has launched the \"Verified BY VISA\" or MasterCard Secure Code, you will be required by the bank to provide details for verification.\n\nIf your payment fails, or if you are experiencing technical issues, you may send a request for assistance via email to onlinepayment@tutortime.com.hk or contact the appropriate school administrator.\n",
+    "popup_checkbox": "Upon checking this box, parties agree to accept and fully comply with the terms and conditions set out above.",
+    "popup_btn": "Pay Now",
+    "alert": "Invoice successfully paid!",
+    "popup_status": "Invoice Status Event",
+    "popup_description": "The status of the invoice will be updated once the payment has been verified by the school. Thank you!"
+  },
+
+  "navbar" : {
+    "home" : "Home",
+    "calendar" : "Calendar",
+    "attendance" : "Attendance",
+    "messenger" : "Messenger",
+    "activity" : "Activity"
+  }
+
+}
