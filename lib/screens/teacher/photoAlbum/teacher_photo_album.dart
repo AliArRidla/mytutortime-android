@@ -10,7 +10,7 @@ import 'package:mytutortime/screens/teacher/photoAlbum/teacher_create_album_titl
 import 'package:mytutortime/screens/teacher/photoAlbum/teacher_photo_album_detail.dart';
 import 'package:mytutortime/screens/widgets/custom_loading.dart';
 import 'package:mytutortime/size_config.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart'; 
 
 class TeacherPhotoAlbum extends StatefulWidget { 
   final bool? triggerCreateAlbum;
@@ -104,6 +104,8 @@ class _TeacherPhotoAlbumState extends State<TeacherPhotoAlbum> {
                           builder: (_) => BlocProvider.value(
                               value: BlocProvider.of<AlbumlistingBloc>(context),
                               child: TeacherCreateAlbumtitle())));
+
+                      // trigger to select a class and student
                     },
                     child: Text(
                       'teacher_photo_album_flow.create_album_btn'.tr(),
@@ -213,19 +215,7 @@ class _TeacherPhotoAlbumState extends State<TeacherPhotoAlbum> {
 
                                       return GestureDetector(
                                           onTap: () {
-                                            // print('item selected');
-                                            // Navigator.push(
-                                            //   context,
-                                            //   MaterialPageRoute(
-                                            //       builder: (context) => TeacherPhotoAlbumDetail(album: this.photoAlbums[i],)),
-                                            //   // builder: (context) => UpdateAccountSuccessful()),
-                                            // );
-                                            // print(
-                                            //     'AlbumlistingBloc listing page hashcode: ');
-                                            // print(identityHashCode(BlocProvider
-                                            //     .of<AlbumlistingBloc>(
-                                            //         context)));
-
+                                           
                                             Navigator.of(context).push(MaterialPageRoute<
                                                     TeacherPhotoAlbumDetail>(
                                                 builder: (_) => BlocProvider.value(

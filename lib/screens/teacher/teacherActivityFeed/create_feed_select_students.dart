@@ -5,19 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mytutortime/blocs/teacherActivityfeed/teacheractivityfeed_bloc.dart';
 import 'package:mytutortime/blocs/teacherBlocs/activityFeedBlocs/createFeedClassStudentList/createfeedclassstudentlist_bloc.dart';
-import 'package:mytutortime/custom_button_styles.dart';
 import 'package:mytutortime/custom_text_styles.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:mytutortime/models/child.dart';
 import 'package:mytutortime/models/class.dart';
 import 'package:mytutortime/repositories/teacher_repository.dart';
 import 'package:mytutortime/screens/common-layouts/profile_image_custom_shape.dart';
 import 'package:mytutortime/screens/teacher/teacherActivityFeed/create_feed_add_guest.dart';
 import 'package:mytutortime/screens/teacher/teacherActivityFeed/create_feed_description.dart';
 import 'package:mytutortime/size_config.dart';
-import 'package:mytutortime/tutor_time_icons_icons.dart';
-import 'package:mytutortime/screens/widgets/snackbar_error.dart';
-import 'package:image_picker/image_picker.dart';
 
 class CreateFeedSelectStudents extends StatefulWidget {
   final Class? grade;
@@ -42,30 +37,11 @@ class _CreateFeedSelectStudentsState extends State<CreateFeedSelectStudents> {
   TeacherRepository _teacherRepository = TeacherRepository();
     
   @override
-  Widget build(BuildContext context) {
-
-    // print('the teacher repositorys object instance : @@@@@@');
-    // print(identityHashCode(_teacherRepository));
+  Widget build(BuildContext context) {    
     studentDataList = widget.grade!.students;
-
-    //  Map args = ModalRoute.of(context).settings.arguments;
-
-    //  Map args = ModalRoute.of(context).settings.arguments;
-
-    // final routeData =
-    //     ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-
-    // print('reached class list page and the class object is: ');
-    // print(routeData);
-
-    // bool reachedFirstguest = false;
-    int guestCount = 0;
-    // List<dynamic> studentDataList = [];
+    int guestCount = 0;    
     String firstSelection = '';
-    bool selectionMode = false;
-
-    // List<String> selectedImages = [];
-    // List<String> selectedImagePaths = [];
+    bool selectionMode = false;    
     int totalItemCount = studentDataList!.length + 1;
     guestCount = 0;
 
@@ -203,12 +179,6 @@ class _CreateFeedSelectStudentsState extends State<CreateFeedSelectStudents> {
                                 newSelectedStudentList.add(stdItem);
                               }
                             });
-
-                            // print('check repository provider on select student screen ');
-                            // print(identityHashCode(_teacherRepository));
-
-                            // print('check TeacheractivityfeedBloc from previous screen');
-                            // print(identityHashCode(BlocProvider.of<TeacheractivityfeedBloc>(context)));
 
                             Navigator.of(context).push(
                                 MaterialPageRoute<CreateFeedWriteDescription>(

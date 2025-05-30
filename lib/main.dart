@@ -92,7 +92,7 @@ Future main() async {
     alert: true, // Required to display a heads up notification
     badge: true,
     sound: true,
-  );
+  ); 
 
   // final localeBloc = LocaleBloc(LocaleState(Locale('en', 'US')));
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);

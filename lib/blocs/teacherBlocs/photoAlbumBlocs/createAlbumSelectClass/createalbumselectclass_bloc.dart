@@ -32,7 +32,7 @@ class CreatealbumselectclassBloc
   }
 
   Future<void> _updateClassList(
-      Emitter<CreatealbumselectclassState> emit, selectedClassList) async {
+      Emitter<CreatealbumselectclassState> emit, selectedClassList) async {        
     emit(CreatealbumselectclassListRefresh());
     emit(CreatealbumselectclassListUpdated(selectedClassList));
   }
@@ -44,19 +44,13 @@ class CreatealbumselectclassBloc
       int coverImageIndex,
       List<int> classList) async {
     emit(CreatealbumselectClassListCreateAlbumLoading());
-    // print('reached _createAlbum function in the bloc ');
-
-    // print('the album name is: ');
-    // print(albumName);
-
-    // print('selected image list');
     imageList.forEach((image) {
-      // print('- $image');
+      print('- $image');
     });
 
-    // print('selected classList');
+    print('selected classList');
     classList.forEach((classId) {
-      // print('- $classId');
+      print('- $classId');
     });
 
     String errorMsg = "";

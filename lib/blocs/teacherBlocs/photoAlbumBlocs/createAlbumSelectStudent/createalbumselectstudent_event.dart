@@ -11,6 +11,7 @@ abstract class CreatealbumselectstudentEvent extends Equatable {
 class CreatealbumselectstudentEventInitial extends CreatealbumselectstudentEvent{}
 
 
+
 class CreatealbumselectstudentUpdateSelectionEvent extends CreatealbumselectstudentEvent{
   final List<int> selectedStudent;
 
@@ -34,3 +35,13 @@ class CreatealbumselectstudentCreateAlbum extends CreatealbumselectstudentEvent{
   @override
   List<Object> get props => [selectedClassList,selectedStudentList,base64ImageList,imagePathList, coverImageIndex];
 }
+
+
+class CreatealbumselectstudentEventInitialWithClass extends CreatealbumselectstudentEvent {
+  final List<int> selectedClasses;
+  CreatealbumselectstudentEventInitialWithClass(this.selectedClasses);
+
+  @override
+  List<Object> get props => [selectedClasses];
+}
+

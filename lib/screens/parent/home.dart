@@ -179,7 +179,8 @@ class _ParentHomeState extends State<ParentHome> {
                                     SizedBox(
                                       height: 1 * SizeConfig.heightMultiplier,
                                     ),
-                                    tags.length > 0
+                                    // Text(tags.length.toString()),
+                                    tags.length > 1
                                         ? ClipRRect(
                                             borderRadius:
                                                 const BorderRadius.all(

@@ -13,7 +13,7 @@ part 'teacheractivityfeed_state.dart';
 
 class TeacheractivityfeedBloc
     extends Bloc<TeacheractivityfeedEvent, TeacheractivityfeedState> {
-  final TeacherRepository _teacherRepository;
+  final TeacherRepository _teacherRepository; 
 
   //    ResetPasswordBloc({required authenticationRepository}) : _authenticationRepository = authenticationRepository,
   // super(ResetPasswordInitial());

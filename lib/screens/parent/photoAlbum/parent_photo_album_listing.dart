@@ -28,15 +28,11 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
   int pageNumber = 0;
   int currentPage = 1;
 
-
   @override
   Widget build(BuildContext context) {
     double platformSize = MediaQuery.of(context).size.width;
     var ukuran = 2;
     var tinggi = 25;
-    
-
-
 
     if (platformSize > 700) {
       ukuran = 1;
@@ -60,14 +56,11 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
             this.photoAlbums2 = state.albumList2;
             this.totalPages = state.totalPages;
             this.currentPageApi = state.currentPageApi;
-            
+
             // print('amount of:' + photoAlbums2.length.toString());
           }
-
-          
         },
         child: BlocBuilder<ParentalbumlistingBloc, ParentalbumlistingState>(
-          
           builder: (context, state) {
             return Scaffold(
               backgroundColor: Colors.white,
@@ -107,8 +100,8 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                         BlocProvider.of<ParentalbumlistingBloc>(context)
                           ..add(ParentalbumlistingInit());
                       },
-                      child: Scrollbar(                     
-                        child: SingleChildScrollView(                          
+                      child: Scrollbar(
+                        child: SingleChildScrollView(
                           child: Padding(
                             padding: const EdgeInsets.only(
                                 left: 24.0, right: 24.0, top: 24.0),
@@ -116,15 +109,15 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 //big header
-                                Container(                                  
-                                  child: Container(                                    
+                                Container(
+                                  child: Container(
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.stretch,
                                       children: [
-                                        Container(                                      
+                                        Container(
                                           child: Text(
                                             'teacher_photo_album_flow.listing_title'
                                                 .tr(),
@@ -137,7 +130,7 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                                               2 * SizeConfig.heightMultiplier,
                                         ),
                                         GestureDetector(
-                                            onTap: () {                                              
+                                            onTap: () {
                                               Navigator.push(
                                                   context,
                                                   MaterialPageRoute(
@@ -147,13 +140,13 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                                                                   this.photoAlbums1[
                                                                       0])));
                                             },
-                                            child: Container(                              
+                                            child: Container(
                                               child: Column(
-                                                children: [                                                  
+                                                children: [
                                                   Container(
                                                     height: tinggi *
                                                         SizeConfig
-                                                            .heightMultiplier,                                                    
+                                                            .heightMultiplier,
                                                     width: double.infinity,
                                                     child: ClipRRect(
                                                       borderRadius:
@@ -170,17 +163,75 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                                                       ),
                                                     ),
                                                   ),
-                                                  
                                                   SizedBox(
                                                     height: 1.5 *
                                                         SizeConfig
                                                             .heightMultiplier,
                                                   ),
+                                                   if (this.photoAlbums1[0]
+                                                              ['students'] !=
+                                                          null &&
+                                                      (this.photoAlbums1[0]
+                                                                  ['students']
+                                                              as List)
+                                                          .isNotEmpty)
+                                                    Container(
+                                                      alignment:
+                                                          Alignment.centerLeft,
+                                                      height: 25,
+                                                      child: ListView.builder(
+                                                        scrollDirection:
+                                                            Axis.horizontal,
+                                                        itemCount:
+                                                            (this.photoAlbums1[
+                                                                            0][
+                                                                        'students']
+                                                                    as List)
+                                                                .length,
+                                                        itemBuilder:
+                                                            (context, index) {
+                                                          return Container(
+                                                            margin:
+                                                                EdgeInsets.only(
+                                                                    right: 4),
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        8,
+                                                                    vertical:
+                                                                        2),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color: Color(
+                                                                  0xFFD69FD1),
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          12),
+                                                            ),
+                                                            child: Text(
+                                                              this.photoAlbums1[
+                                                                          0][
+                                                                      'students']
+                                                                  [index],
+                                                              style: TextStyle(
+                                                                fontSize: 1.4 *
+                                                                    SizeConfig
+                                                                        .textMultiplier,
+                                                                color: Color(
+                                                                    0xFF666666),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        },
+                                                      ),
+                                                    ),
                                                   Row(
                                                     mainAxisAlignment:
                                                         MainAxisAlignment
                                                             .spaceBetween,
                                                     children: [
+                                                     
                                                       Expanded(
                                                         flex: 4,
                                                         child: Container(
@@ -222,11 +273,11 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                                     ),
                                   ),
                                 ),
-                                
+
                                 photoAlbums2.length > 0
-                                // child box
-                                    ? Container(                                        
-                                        child: Container(                                          
+                                    // child box
+                                    ? Container(
+                                        child: Container(
                                           child: GridView.builder(
                                               shrinkWrap: true,
                                               primary: true,
@@ -239,8 +290,13 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                                                           ukuran.toDouble(),
                                                       crossAxisCount: 2),
                                               // itemCount:
-                                              //     this.photoAlbums2.length,                                              
-                                              itemCount: this.photoAlbums2.length > 50 ? 50 : this.photoAlbums2.length,
+                                              //     this.photoAlbums2.length,
+                                              itemCount:
+                                                  this.photoAlbums2.length > 50
+                                                      ? 50
+                                                      : this
+                                                          .photoAlbums2
+                                                          .length,
                                               itemBuilder:
                                                   (BuildContext ctx, i) {
                                                 return GestureDetector(
@@ -256,47 +312,139 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
                                                     },
                                                     child: Container(
                                                       padding:
-                                                          EdgeInsets.all(5.0),                                                      
+                                                          EdgeInsets.all(5.0),
                                                       child: Column(
                                                         children: [
-
                                                           Container(
-                                                          height: (tinggi - 5) / 1.7 * SizeConfig.heightMultiplier,
-                                                          width: double.infinity,
-                                                          child: ClipRRect(
-                                                            borderRadius: BorderRadius.circular(8.0),
-                                                            // child: this.photoAlbums2[i]['imageLoadFailed'] == true || this.photoAlbums2[i]['statusCode'] == 500
-                                                            //   ? Image.asset('assets/images/placeholder_image.png', fit: BoxFit.cover)
-                                                            //   : FadeInImage.assetNetwork(
-                                                            //       placeholder: 'assets/images/album-image.png',
-                                                            //       image: this.photoAlbums2[i]['album_cover'],
-                                                            //       imageErrorBuilder: (context, error, stackTrace) {
-                                                            //         // Handle the image load error
-                                                            //         this.photoAlbums2[i]['imageLoadFailed'] = true;
-                                                            //         return Image.asset('assets/images/placeholder_image.png');
-                                                            //       },
-                                                            //       fit: BoxFit.cover,
-                                                            //       width: MediaQuery.of(context).size.width,
-                                                            //     ),
-                                                            child: CachedNetworkImage(
-                                                                imageUrl: this.photoAlbums2[i]['imageLoadFailed'] == true || this.photoAlbums2[i]['statusCode'] == 500
-                                                                  ? 'assets/images/placeholder_image.png'
-                                                                  : this.photoAlbums2[i]['album_cover'],
-                                                                placeholder: (context, url) => Image.asset('assets/images/placeholder_image.png'),
-                                                                errorWidget: (context, url, error) {
-                                                                  this.photoAlbums2[i]['imageLoadFailed'] = true;
-                                                                  return Image.asset('assets/images/placeholder_image.png');
+                                                            height: (tinggi -
+                                                                    5) /
+                                                                1.7 *
+                                                                SizeConfig
+                                                                    .heightMultiplier,
+                                                            width:
+                                                                double.infinity,
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          8.0),
+                                                              // child: this.photoAlbums2[i]['imageLoadFailed'] == true || this.photoAlbums2[i]['statusCode'] == 500
+                                                              //   ? Image.asset('assets/images/placeholder_image.png', fit: BoxFit.cover)
+                                                              //   : FadeInImage.assetNetwork(
+                                                              //       placeholder: 'assets/images/album-image.png',
+                                                              //       image: this.photoAlbums2[i]['album_cover'],
+                                                              //       imageErrorBuilder: (context, error, stackTrace) {
+                                                              //         // Handle the image load error
+                                                              //         this.photoAlbums2[i]['imageLoadFailed'] = true;
+                                                              //         return Image.asset('assets/images/placeholder_image.png');
+                                                              //       },
+                                                              //       fit: BoxFit.cover,
+                                                              //       width: MediaQuery.of(context).size.width,
+                                                              //     ),
+                                                              child:
+                                                                  CachedNetworkImage(
+                                                                imageUrl: this.photoAlbums2[i]['imageLoadFailed'] ==
+                                                                            true ||
+                                                                        this.photoAlbums2[i]['statusCode'] ==
+                                                                            500
+                                                                    ? 'assets/images/placeholder_image.png'
+                                                                    : this.photoAlbums2[
+                                                                            i][
+                                                                        'album_cover'],
+                                                                placeholder: (context,
+                                                                        url) =>
+                                                                    Image.asset(
+                                                                        'assets/images/placeholder_image.png'),
+                                                                errorWidget:
+                                                                    (context,
+                                                                        url,
+                                                                        error) {
+                                                                  this.photoAlbums2[
+                                                                              i]
+                                                                          [
+                                                                          'imageLoadFailed'] =
+                                                                      true;
+                                                                  return Image
+                                                                      .asset(
+                                                                          'assets/images/placeholder_image.png');
                                                                 },
-                                                                fit: BoxFit.cover,
-                                                                width: MediaQuery.of(context).size.width,
+                                                                fit: BoxFit
+                                                                    .cover,
+                                                                width: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .width,
                                                               ),
+                                                            ),
                                                           ),
-                                                        ),
-                                                                                                      SizedBox(
+                                                          SizedBox(
                                                             height: 1.0 *
                                                                 SizeConfig
                                                                     .heightMultiplier,
                                                           ),
+                                                          if (this.photoAlbums2[
+                                                                          i][
+                                                                      'students'] !=
+                                                                  null &&
+                                                              (this.photoAlbums2[
+                                                                              i]
+                                                                          [
+                                                                          'students']
+                                                                      as List)
+                                                                  .isNotEmpty)
+                                                            Container(
+                                                              alignment: Alignment
+                                                                  .centerLeft,
+                                                              height: 25,
+                                                              child: ListView
+                                                                  .builder(
+                                                                scrollDirection:
+                                                                    Axis.horizontal,
+                                                                itemCount: (this.photoAlbums2[i]
+                                                                            [
+                                                                            'students']
+                                                                        as List)
+                                                                    .length,
+                                                                itemBuilder:
+                                                                    (context,
+                                                                        index) {
+                                                                  return Container(
+                                                                    margin: EdgeInsets
+                                                                        .only(
+                                                                            right:
+                                                                                4),
+                                                                    padding: EdgeInsets.symmetric(
+                                                                        horizontal:
+                                                                            8,
+                                                                        vertical:
+                                                                            2),
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      color: Color(
+                                                                          0xFFD69FD1),
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              12),
+                                                                    ),
+                                                                    child: Text(
+                                                                      this.photoAlbums2[i]
+                                                                              [
+                                                                              'students']
+                                                                          [
+                                                                          index],
+                                                                      style:
+                                                                          TextStyle(
+                                                                        fontSize:
+                                                                            1.4 *
+                                                                                SizeConfig.textMultiplier,
+                                                                        color: Color(
+                                                                            0xFF666666),
+                                                                      ),
+                                                                    ),
+                                                                  );
+                                                                },
+                                                              ),
+                                                            ),
                                                           Container(
                                                             alignment: Alignment
                                                                 .centerLeft,
@@ -397,76 +545,99 @@ class _ParentPhotoAlbumListingState extends State<ParentPhotoAlbumListing> {
 //   ],
 // ),
 
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    // Tombol "prev" hanya aktif jika halaman saat ini bukan halaman pertama
+                                    if (currentPage > 1)
+                                      IconButton(
+                                        onPressed: () {
+                                          setState(() {
+                                            currentPage -=
+                                                5; // Kembali ke grup halaman sebelumnya
+                                            BlocProvider.of<
+                                                ParentalbumlistingBloc>(context)
+                                              ..add(ParentalbumlistingFetchPage(
+                                                  page: currentPage));
+                                          });
+                                        },
+                                        icon: Icon(Icons.arrow_back),
+                                      ),
+                                    // Menampilkan grup halaman
+                                    ...List.generate(
+                                      totalPages > 5
+                                          ? 5
+                                          : totalPages, // Jumlah maksimal halaman dalam satu grup
+                                      (index) {
+                                        pageNumber =
+                                            (currentPage - 1) + index + 1;
+                                        // Menampilkan nomor halaman hanya jika halaman tersebut ada
+                                        print('pafge number ' +
+                                            pageNumber.toString());
+                                        if (pageNumber <= totalPages) {
+                                          return IconButton(
+                                            onPressed: () {
+                                              print('currentPage api angka ' +
+                                                  currentPageApi.toString());
+                                              final selectedPageNumber =
+                                                  (currentPage - 1) * 5 +
+                                                      index +
+                                                      1;
+                                              setState(() {
+                                                final currentPageAngka =
+                                                    selectedPageNumber;
+                                                BlocProvider.of<
+                                                        ParentalbumlistingBloc>(
+                                                    context)
+                                                  ..add(
+                                                      ParentalbumlistingFetchPage(
+                                                          page:
+                                                              currentPageAngka));
+                                              });
+                                            },
+                                            icon: Text(
+                                              pageNumber.toString(),
+                                              style: TextStyle(
+                                                color: currentPageApi ==
+                                                        pageNumber
+                                                    ? Colors.red
+                                                    : Colors
+                                                        .black, // Merah jika halaman saat ini
+                                              ),
+                                            ),
+                                          );
+                                        } else {
+                                          return SizedBox(); // Jika halaman tidak ada, tidak ditampilkan
+                                        }
+                                      },
+                                    ),
+                                    // Tombol "next" hanya aktif jika halaman saat ini bukan halaman terakhir
+                                    if (currentPage + 5 <=
+                                        totalPages) // Periksa apakah masih ada grup halaman berikutnya
+                                      IconButton(
+                                        onPressed: () {
+                                          setState(() {
+                                            currentPage +=
+                                                5; // Pindah ke grup halaman berikutnya
+                                            currentPageApi += 1;
+                                            pageNumber += 1;
+                                            BlocProvider.of<
+                                                ParentalbumlistingBloc>(context)
+                                              ..add(ParentalbumlistingFetchPage(
+                                                  page: currentPage));
+                                          });
+                                          print('currentPage ' +
+                                              currentPage.toString());
+                                          print('currentPage api next ' +
+                                              currentPageApi.toString());
+                                        },
+                                        icon: Icon(Icons.arrow_forward),
+                                      ),
+                                  ],
+                                ),
 
-Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    // Tombol "prev" hanya aktif jika halaman saat ini bukan halaman pertama
-    if (currentPage > 1)
-      IconButton(
-        onPressed: () {
-          setState(() {
-            currentPage -= 5; // Kembali ke grup halaman sebelumnya
-            BlocProvider.of<ParentalbumlistingBloc>(context)
-              ..add(ParentalbumlistingFetchPage(page: currentPage));
-          });
-        },
-        icon: Icon(Icons.arrow_back),
-      ),
-    // Menampilkan grup halaman
-    ...List.generate(
-      totalPages > 5 ? 5 : totalPages, // Jumlah maksimal halaman dalam satu grup
-      (index) {
-        pageNumber = (currentPage - 1) + index + 1;
-        // Menampilkan nomor halaman hanya jika halaman tersebut ada
-        print('pafge number ' + pageNumber.toString());          
-        if (pageNumber <= totalPages) {
-          return IconButton(
-            onPressed: () {
-              print('currentPage api angka ' + currentPageApi.toString());          
-              final selectedPageNumber = (currentPage - 1) * 5 + index + 1;
-              setState(() {
-                final currentPageAngka = selectedPageNumber;
-                BlocProvider.of<ParentalbumlistingBloc>(context)
-                  ..add(ParentalbumlistingFetchPage(page: currentPageAngka));
-              });
-            },
-            icon: Text(
-              pageNumber.toString(),
-              style: TextStyle(
-                color: currentPageApi == pageNumber ? Colors.red : Colors.black, // Merah jika halaman saat ini
-                
-              ),
-            ),
-          );
-        } else {
-          return SizedBox(); // Jika halaman tidak ada, tidak ditampilkan
-        }
-      },
-    ),
-    // Tombol "next" hanya aktif jika halaman saat ini bukan halaman terakhir
-    if (currentPage + 5 <= totalPages) // Periksa apakah masih ada grup halaman berikutnya
-      IconButton(
-        onPressed: () {
-          setState(() {
-            currentPage += 5; // Pindah ke grup halaman berikutnya
-            currentPageApi += 1;
-            pageNumber += 1;
-            BlocProvider.of<ParentalbumlistingBloc>(context)
-              ..add(ParentalbumlistingFetchPage(page: currentPage));
-          });
-          print('currentPage ' + currentPage.toString());          
-          print('currentPage api next ' + currentPageApi.toString());          
-        },
-        icon: Icon(Icons.arrow_forward),
-      ),
-  ],
-),
-
-
-                              SizedBox(height: 25.0)
+                                SizedBox(height: 25.0)
                               ],
-                              
                             ),
                           ),
                         ),

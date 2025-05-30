@@ -396,7 +396,9 @@ class _TeacherBottomNavigationState extends State<TeacherBottomNavigation> {
                           Padding(
                             padding: const EdgeInsets.only(
                                 top: 10, left: 12, right: 12),
-                            child: const Icon(Icons.message_sharp
+                            child: const Icon(
+                                    TutorTimeIcons.icons_message,
+                              // Icons.message_sharp
                                 // color: Color(0XFF1B6279),
                                 ),
                           ),

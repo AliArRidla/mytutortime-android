@@ -471,6 +471,53 @@ class TeacherRepository {
     return returnData;
   }
 
+    Future<dynamic> getAllStudentListByClass(selectedStudentList) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var returnData = {};
+
+    if (prefs.containsKey('user')) {
+      var userDataString = prefs.getString('user')!;
+      var userData = json.decode(userDataString);
+      String userAccessToken = userData['accessToken'];
+
+      final url = dotenv.env['API_BASE']! +
+          '/teachers/' +
+          userData['id'].toString() +
+          '/filter-students';
+
+      Map<String, String> headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $userAccessToken'
+      };
+
+      // Create params with classIds
+      Map<String, dynamic> params = {'classIds': selectedStudentList};
+
+      final response = await this
+          .httpClient
+          .post(Uri.parse(url), headers: headers, body: jsonEncode(params));
+
+      Map<String, dynamic> responseData = jsonDecode(response.body);
+
+      if (responseData['status'] == "failed") {
+        returnData = {"status": "failed", "message": responseData['message']};
+      } else {
+        classSchool = responseData['data'];
+        returnData = {"status": "success", "message": responseData['data']};
+      }
+    } else {
+      returnData = {
+        "status": "failed",
+        "message":
+            'authentication_repository_return_messages.shared_preference_user_data_missing'
+                .tr()
+      };
+    }
+
+    return returnData;
+  }
+
   Future<dynamic> searchGuestStudents(int classId, String searchKey) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 

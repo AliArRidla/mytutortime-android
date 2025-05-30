@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mytutortime/blocs/teacherBlocs/photoAlbumBlocs/albumListing/albumlisting_bloc.dart';
 import 'package:mytutortime/blocs/teacherBlocs/photoAlbumBlocs/createAlbumSelectClass/createalbumselectclass_bloc.dart';
+import 'package:mytutortime/blocs/teacherBlocs/photoAlbumBlocs/createAlbumSelectStudent/createalbumselectstudent_bloc.dart';
 import 'package:mytutortime/custom_loading_widget.dart';
 import 'package:mytutortime/custom_text_styles.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:mytutortime/repositories/teacher_repository.dart';
 import 'package:mytutortime/screens/teacher/photoAlbum/teacher_create_album_select_student.dart';
+import 'package:mytutortime/screens/teacher/teacherActivityFeed/create_feed_select_students.dart';
 import 'package:mytutortime/screens/widgets/snackbar_error.dart';
 import 'package:mytutortime/size_config.dart';
 
@@ -36,28 +38,17 @@ class _TeacherCreateAlbumSelectClassState
   TeacherRepository _teacherRepository = TeacherRepository();
   @override
   Widget build(BuildContext context) {
-    // return Container(
-
-    // );
-    // print('final album title');
-    // print(widget.albumTitle);
-
-    // print('final image base64 list');
-    // print(widget.finalImageBase64List);
-
-    // print('final image path list');
-    // print(widget.finalImagePathList);
-
-    // print('coverImageIndex');
-    // print(widget.coverImageIndex);
     String nameClass;
     return MultiBlocProvider(
       providers: [
+        BlocProvider.value(value: BlocProvider.of<AlbumlistingBloc>(context)),
         BlocProvider(
             create: (context) => CreatealbumselectclassBloc(
                 teacherRepository: _teacherRepository)
               ..add(CreatealbumselectclassEventInitial())),
-        BlocProvider.value(value: BlocProvider.of<AlbumlistingBloc>(context))
+        BlocProvider(
+            create: (context) => CreatealbumselectstudentBloc(
+                teacherRepository: _teacherRepository)),
       ],
       child:
           BlocListener<CreatealbumselectclassBloc, CreatealbumselectclassState>(
@@ -65,14 +56,10 @@ class _TeacherCreateAlbumSelectClassState
           // TODO: implement listener
           if (state is CreatealbumselectclassLoaded) {
             this.classList = state.classList;
-            // print('teacher');
-            // print(this.classList[0].className.className);
           }
 
           if (state is CreatealbumselectclassListUpdated) {
             this.selectedClassList = state.selectedClassList;
-            // print('the selected class List');
-            // print(this.selectedClassList);
           }
 
           if (state is CreatealbumselectClassListCreateAlbumError) {
@@ -110,10 +97,6 @@ class _TeacherCreateAlbumSelectClassState
                   centerTitle: true,
                   title: Text(
                     'teacher_photo_album_flow.select_class_title'.tr(),
-                    // style: TextStyle(
-                    //     color: Color(0XFF303030),
-                    //     fontSize: 2.0 * SizeConfig.textMultiplier,
-                    //     fontWeight: FontWeight.bold),
                     style: CustomTextStyle.appBarTitleBlack(context),
                   ),
                 ),
@@ -130,16 +113,38 @@ class _TeacherCreateAlbumSelectClassState
                               backgroundColor:
                                   MaterialStateProperty.all(Color(0XFF0071BB))),
                           onPressed: () {
-                            BlocProvider.of<CreatealbumselectclassBloc>(context)
-                              ..add(CreatealbumselectclassCreateAlbum(
-                                  widget.albumTitle!,
-                                  this.selectedClassList,
-                                  widget.finalImageBase64List!,
-                                  widget.finalImagePathList!,
-                                  widget.coverImageIndex!));
+                            Navigator.of(context).push(
+                              MaterialPageRoute<CreatealbumSelectClassStudents>(
+                                builder: (_) => MultiBlocProvider(
+                                  providers: [
+                                    BlocProvider.value(
+                                      value: BlocProvider.of<AlbumlistingBloc>(
+                                          context),
+                                    ),
+                                    BlocProvider.value(
+                                      value: BlocProvider.of<
+                                              CreatealbumselectstudentBloc>(
+                                          context),
+                                    ),
+                                  ],
+                                  child: TeacherCreateAlbumSelectStudent(
+                                    albumTitle: widget.albumTitle,
+                                    selectedClassList: selectedClassList,
+                                    finalImageBase64List:
+                                        widget.finalImageBase64List,
+                                    finalImagePathList:
+                                        widget.finalImagePathList,
+                                    coverImageIndex: widget.coverImageIndex!,
+                                  ),
+                                ),
+                              ),
+                            );
                           },
                           child: Text(
-                            'teacher_photo_album_flow.create_album_btn'.tr(),
+                            // 'teacher_photo_album_flow.create_album_btn'.tr(),
+                            // 'SELECT STUDENTS',
+                            'teacher_photo_album_flow.select_student_title'
+                                .tr(),
                             style: CustomTextStyle.floatingActionButtonText(
                                 context),
                           ),
@@ -197,7 +202,10 @@ class _TeacherCreateAlbumSelectClassState
                                   )
                                 : null,
                             onTap: () {
-                              // print('class item is pressed');
+                              // print('class item is pressed ----');
+                              // print(this.selectedClassList);
+                              // print(this.classList[i].id);
+                              // print('class item is pressed ----');
                               List<int> newSelectedClass =
                                   this.selectedClassList;
 
@@ -213,6 +221,8 @@ class _TeacherCreateAlbumSelectClassState
                                   .add(
                                       CreatealbumselectclassUpdateSelectionEvent(
                                           newSelectedClass));
+
+                              // emit(CreatealbumselectstudentLoading());
                             },
                           );
                         });

@@ -67,20 +67,8 @@ class _CreateFeedSelectClassState extends State<CreateFeedSelectClass> {
               centerTitle: true,
               title: Text(
                 'teacher_activity_feed_select_class_page.page_title'.tr(),
-                // style: TextStyle(
-                //     color: Color(0XFF303030),
-                //     fontSize: 2.0 * SizeConfig.textMultiplier,
-                //     fontWeight: FontWeight.bold),
                 style: CustomTextStyle.appBarTitleBlack(context),
               ),
-              // actions: [
-              //   TextButton(
-              //     onPressed: null,
-              //     child: Text('actions.cancel',
-              //                 style: CustomTextStyle.silentText(context))
-              //             .tr()
-              //   )
-              // ],
             ),
             body:
                 BlocBuilder<TeacheractivityfeedBloc, TeacheractivityfeedState>(
@@ -93,22 +81,9 @@ class _CreateFeedSelectClassState extends State<CreateFeedSelectClass> {
                   if (state.classList.length < 5) {
                     classListSectionHeight = 20.0 * SizeConfig.heightMultiplier;
                   }
-                  // return RefreshIndicator(
-                  // onRefresh: () async {
-                  //   // BlocProvider.of<TeacherattendanceBloc>(context)..add(RefreshClassList());
-                  // },
-                  // child: Container(
                   return Container(
-                    // height: 40.0 * SizeConfig.heightMultiplier,
-                    // height: 40.0 * SizeConfig.heightMultiplier,
                     margin:
                         EdgeInsets.only(top: 0 * SizeConfig.heightMultiplier),
-                    // color: Colors.red,
-                    // child: RefreshIndicator(
-                    //   // onRefresh: _pullToRefresh(BlocProvider.of<TeacherhomeBloc>(context)),
-                    //   onRefresh: () async {
-                    //     BlocProvider.of<TeacherattendanceBloc>(context)..add(RefreshClassList());
-                    //   },
                     child: ListView.separated(
                         shrinkWrap: false,
                         padding: EdgeInsets.only(top: 0.0),

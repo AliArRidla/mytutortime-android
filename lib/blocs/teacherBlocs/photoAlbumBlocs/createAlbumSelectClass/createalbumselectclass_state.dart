@@ -30,6 +30,27 @@ class CreatealbumselectclassLoaded extends CreatealbumselectclassState{
   List<Object> get props => [classList];
 }
 
+//step 4
+class CreatealbumSelectClassStudents extends CreatealbumselectclassState {
+  
+}
+
+class CreatealbumSelectClassStudentsLoaded extends CreatealbumselectclassState {
+  final List<dynamic> classList;
+
+  CreatealbumSelectClassStudentsLoaded(this.classList);
+
+  @override
+  List<Object> get props => [classList];
+}
+
+class CreatealbumSelectClassStudentsError extends CreatealbumselectclassState {
+ final String error;
+  CreatealbumSelectClassStudentsError(this.error);
+  @override
+  List<Object> get props => [error]; 
+}
+
 //this state to refresh the change
 class CreatealbumselectclassListRefresh extends CreatealbumselectclassState{}
 

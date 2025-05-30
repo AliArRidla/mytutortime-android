@@ -20,8 +20,11 @@ class CreatealbumselectstudentBloc
     // on<CreatealbumselectstudentEvent>((event, emit) {
     //   // TODO: implement event handler
     // });
-    on<CreatealbumselectstudentEventInitial>(
-        (event, emit) => _getStudents(emit));
+    // on<CreatealbumselectstudentEventInitial>(
+    //     (event, emit) => _getStudents(emit, event.selectedStudentList));
+
+     on<CreatealbumselectstudentEventInitialWithClass>(
+        (event, emit) => _getStudents(emit, event.selectedClasses));
 
     on<CreatealbumselectstudentUpdateSelectionEvent>(
         (event, emit) => _updateStudentList(emit, event.selectedStudent));
@@ -110,12 +113,12 @@ class CreatealbumselectstudentBloc
     // });
   }
 
-  Future<void> _getStudents(Emitter<CreatealbumselectstudentState> emit) async {
+  Future<void> _getStudents(Emitter<CreatealbumselectstudentState> emit, selectedStudentList) async {
        emit(CreatealbumselectstudentLoading());
 
     // Future.delayed(Duration(seconds: 1));
-    // var response = await _teacherRepository.getTeacherClasses();
-    var response = await _teacherRepository.getAllStudentList();
+    // var response = await _teacherRepository.getAllStudentList();
+    var response = await _teacherRepository.getAllStudentListByClass(selectedStudentList);
     
     // print('executing RefershClassList function');
     // print(response);
@@ -138,8 +141,9 @@ class CreatealbumselectstudentBloc
       List<dynamic> studentList =
           studentListPre.map((data) => NewChild.fromJson(data)).toList();
 
-      // print('list of json is converted to list of objects here');
-      // print(classList[0]);
+      // print('Raw JSON data:');
+      // print(studentListPre.first);
+      // print(studentList.first);
 
       emit(CreatealbumselectstudentLoaded(studentList));
       // yield(ClassesLoaded(classList));

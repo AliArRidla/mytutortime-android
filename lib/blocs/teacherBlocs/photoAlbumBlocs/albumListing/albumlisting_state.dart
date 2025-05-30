@@ -30,3 +30,16 @@ class AlbumlistingLoaded extends AlbumlistingState{
   @override
   List<Object> get props => [photoAlbums];
 }
+
+
+// class ParentAlbumsSelectClassLoaded extends AlbumlistingState {
+//   final List<String> selectedImages;
+//   final List<String> selectedImagePaths;
+//   final List<dynamic> classList;
+
+//   TeacheractivityfeedSelectClassLoaded(
+//       this.classList, this.selectedImages, this.selectedImagePaths);
+
+//   @override
+//   List<Object> get props => [classList, selectedImages, selectedImagePaths];
+// }
