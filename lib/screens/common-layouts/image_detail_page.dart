@@ -125,6 +125,7 @@ class _ImageDetailPageState extends State<ImageDetailPage> {
                   color: Colors.white,
                   icon: Icon(TutorTimeIcons.icons_download),
                   onPressed: () async {
+                    
                     GallerySaver.saveImage(widget.imageUrl!,
                             albumName: 'MyTutorTime')
                         .then((value) {

@@ -51,8 +51,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
   final AndroidNotificationChannel channel = AndroidNotificationChannel(
       'high_importance_channel', // id
-      'High Importance Notifications'
-          'This channel is used for important notifications.', // description
+      'High Importance Notifications',
       importance: Importance.max);
   String userCurrentlyOnChatScreenWithId = '';
 
@@ -138,15 +137,12 @@ class _BottomNavigationState extends State<BottomNavigation> {
   _initializeLocalNotifications() async {
     final AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
-    final IOSInitializationSettings initializationSettingsIOS =
-        IOSInitializationSettings(
-            onDidReceiveLocalNotification: onDidReceiveLocalNotification);
+  
     final InitializationSettings initializationSettings =
         InitializationSettings(
-            android: initializationSettingsAndroid,
-            iOS: initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings,
-        onSelectNotification: onSelectNotification);
+            android: initializationSettingsAndroid);
+    // flutterLocalNotificationsPlugin.initialize(initializationSettings,
+    //     onSelectNotification: onSelectNotification);
 
     final NotificationAppLaunchDetails? notificationAppLaunchDetails =
         await flutterLocalNotificationsPlugin.getNotificationAppLaunchDetails();

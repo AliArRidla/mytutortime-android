@@ -39,8 +39,7 @@ import 'package:mytutortime/router.dart' as router;
 
 const AndroidNotificationChannel channel = AndroidNotificationChannel(
     'high_importance_channel', // id
-    'High Importance Notifications'
-        'This channel is used for important notifications.', // description
+    'High Importance Notifications',// description
     importance: Importance.max);
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =

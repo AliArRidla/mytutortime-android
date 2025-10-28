@@ -76,10 +76,11 @@ class _AccountSettingState extends State<AccountSetting> {
   void enableNotifications() async {
     // Create an Android notification channel
     const AndroidNotificationChannel channel = AndroidNotificationChannel(
-      'enabled_channel', // id
-      'Enabled Notifications', // name
+      'enabled_channel',
+      'Enabled Notifications',
       importance: Importance.high,
     );
+
 
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
